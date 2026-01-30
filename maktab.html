@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maktab Tizimi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        
+        :root {
+            --primary: #3498db;
+            --primary-dark: #2980b9;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #7f8c8d;
+            --border: #bdc3c7;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --info: #3498db;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            background: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3498db;
+            font-size: 24px;
+        }
+        
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        .user-name {
+            font-weight: 500;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: flex;
+            min-height: 700px;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: #f8f9fa;
+            padding: 30px 20px;
+            border-right: 1px solid #dee2e6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #495057;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+        
+        .nav-item:hover {
+            background: #e9ecef;
+            color: #2c3e50;
+        }
+        
+        .nav-item.active {
+            background: #3498db;
+            color: white;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .nav-item i {
+            font-size: 18px;
+            width: 24px;
+        }
+        
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+        
+        /* Page Content */
+        .page-content {
+            display: none;
+        }
+        
+        .page-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        /* Dashboard Page */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .dashboard-title {
+            font-size: 28px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .date-display {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            color: #495057;
+            font-weight: 500;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+        }
+        
+        .stat-icon.blue {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+        
+        .stat-icon.green {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+        
+        .stat-icon.orange {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+        }
+        
+        .stat-icon.red {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        .stat-content {
+            flex: 1;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-size: 14px;
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 22px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .action-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .action-icon {
+            font-size: 36px;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+        
+        .action-title {
+            font-size: 18px;
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .action-desc {
+            color: #6c757d;
+            font-size: 14px;
+        }
+        
+        /* Announcements */
+        .announcements-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .announcement-item {
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            background: #f8f9fa;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        
+        .announcement-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .announcement-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+        
+        .announcement-content {
+            color: #6c757d;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .announcement-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #adb5bd;
+        }
+        
+        /* Timetable Page */
+        .timetable-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .timetable-header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .timetable-header h3 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .timetable {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .timetable thead {
+            background: #f8f9fa;
+        }
+        
+        .timetable th {
+            padding: 18px 15px;
+            text-align: center;
+            font-weight: 600;
+            color: #2c3e50;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        .timetable th:first-child {
+            width: 120px;
+            background: #2c3e50;
+            color: white;
+        }
+        
+        .timetable td {
+            padding: 16px 12px;
+            border: 1px solid #dee2e6;
+            text-align: center;
+            vertical-align: top;
+        }
+        
+        .time-cell {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+        
+        .lesson {
+            background: #e3f2fd;
+            padding: 12px 10px;
+            border-radius: 8px;
+            margin: 2px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .lesson-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        
+        .lesson-time {
+            font-size: 12px;
+            color: #6c757d;
+        }
+        
+        /* Attendance Page */
+        .attendance-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .attendance-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .attendance-stat-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .attendance-table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .attendance-table th {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .attendance-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .attendance-status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-present {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-absent {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status-late {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        /* Teachers Page */
+        .teachers-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .teacher-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 5px solid #3498db;
+            transition: transform 0.3s;
+        }
+        
+        .teacher-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .teacher-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .teacher-avatar {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        .teacher-info h4 {
+            font-size: 20px;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .teacher-subject {
+            color: #3498db;
+            font-weight: 500;
+        }
+        
+        .teacher-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .teacher-detail {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #6c757d;
+            font-size: 14px;
+        }
+        
+        .teacher-detail i {
+            color: #3498db;
+            width: 20px;
+        }
+        
+        /* Settings Page */
+        .settings-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .settings-form {
+            max-width: 600px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .settings-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        
+        .settings-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-left: 10px;
+        }
+        
+        .logout-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        /* Login Screen */
+        .login-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 40px;
+            text-align: center;
+            height: 600px;
+        }
+        
+        .login-icon {
+            font-size: 80px;
+            color: #3498db;
+            margin-bottom: 30px;
+        }
+        
+        .login-title {
+            font-size: 36px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .login-text {
+            color: #6c757d;
+            font-size: 18px;
+            max-width: 600px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+        
+        .login-form {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .login-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .login-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            color: #6c757d;
+            font-size: 14px;
+            border-top: 1px solid #dee2e6;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #dee2e6;
+            }
+            
+            .nav-menu {
+                flex-direction: row;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .nav-item {
+                min-width: 120px;
+            }
+            
+            .teachers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+                padding: 20px;
+            }
+            
+            .stats-grid,
+            .action-grid,
+            .attendance-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-area {
+                padding: 20px;
+            }
+            
+            .timetable th,
+            .timetable td {
+                padding: 10px 8px;
+                font-size: 12px;
+            }
+            
+            .settings-btn,
+            .logout-btn {
+                width: 100%;
+                margin-left: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header" id="header" style="display: none;">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-school"></i>
+                </div>
+                <h1>Maktab Tizimi</h1>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">AA</div>
+                <div>
+                    <div class="user-name" id="userName">Aliyev Aziz</div>
+                    <div style="font-size: 12px; opacity: 0.8;" id="userClass">10-sinf</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <div class="sidebar" id="sidebar" style="display: none;">
+                <div class="nav-menu">
+                    <button class="nav-item active" data-page="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </button>
+                    <button class="nav-item" data-page="timetable">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Dars Jadvali</span>
+                    </button>
+                    <button class="nav-item" data-page="attendance">
+                        <i class="fas fa-clipboard-check"></i>
+                        <span>Davomat</span>
+                    </button>
+                    <button class="nav-item" data-page="teachers">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>O'qituvchilar</span>
+                    </button>
+                    <button class="nav-item" data-page="announcements">
+                        <i class="fas fa-bullhorn"></i>
+                        <span>E'lonlar</span>
+                    </button>
+                    <button class="nav-item" data-page="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Sozlamalar</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Content Area -->
+            <div class="content-area" id="contentArea">
+                <!-- Login Screen -->
+                <div class="login-screen" id="loginScreen">
+                    <div class="login-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h2 class="login-title">Maktab Tizimiga Xush Kelibsiz!</h2>
+                    <p class="login-text">
+                        O'z sinfingiz va ismingizni kiritib tizimga kiring. 
+                        Har safar kirganda yangi random ma'lumotlar bilan tanishishingiz mumkin.
+                    </p>
+                    
+                    <div class="login-form">
+                        <div class="form-group">
+                            <label class="form-label">O'quvchi Ismi</label>
+                            <input type="text" 
+                                   class="form-input" 
+                                   id="loginName" 
+                                   placeholder="Ism va familiyangiz"
+                                   autocomplete="off">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Sinfingiz</label>
+                            <select class="form-input" id="loginClass">
+                                <option value="">Sinfni tanlang</option>
+                                <option value="1">1-sinf</option>
+                                <option value="2">2-sinf</option>
+                                <option value="3">3-sinf</option>
+                                <option value="4">4-sinf</option>
+                                <option value="5">5-sinf</option>
+                                <option value="6">6-sinf</option>
+                                <option value="7">7-sinf</option>
+                                <option value="8">8-sinf</option>
+                                <option value="9">9-sinf</option>
+                                <option value="10">10-sinf</option>
+                                <option value="11">11-sinf</option>
+                            </select>
+                        </div>
+                        
+                        <button class="login-btn" id="loginBtn">
+                            <i class="fas fa-sign-in-alt"></i> Tizimga Kirish
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Dashboard Page -->
+                <div class="page-content" id="dashboardPage">
+                    <div class="dashboard-header">
+                        <h2 class="dashboard-title">Dashboard</h2>
+                        <div class="date-display" id="currentDate">Dushanba, 15 Yanvar 2024</div>
+                    </div>
+                    
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon blue">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="totalLessons">36</div>
+                                <div class="stat-label">Jami Darslar</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="attendanceRate">94%</div>
+                                <div class="stat-label">Davomat Foizi</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon orange">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="averageGrade">4.8</div>
+                                <div class="stat-label">O'rtacha Baho</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon red">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="notifications">3</div>
+                                <div class="stat-label">Yangi Xabarlar</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <h3 class="section-title">Tezkor Amallar</h3>
+                        <div class="action-grid">
+                            <div class="action-card" onclick="showPage('timetable')">
+                                <div class="action-icon">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <div class="action-title">Dars Jadvali</div>
+                                <div class="action-desc">Dars jadvalingizni ko'ring</div>
+                            </div>
+                            
+                            <div class="action-card" onclick="showPage('attendance')">
+                                <div class="action-icon">
+                                    <i class="fas fa-clipboard-check"></i>
+                                </div>
+                                <div class="action-title">Davomat</div>
+                                <div class="action-desc">Davomatingizni tekshiring</div>
+                            </div>
+                            
+                            <div class="action-card" onclick="showPage('teachers')">
+                                <div class="action-icon">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                </div>
+                                <div class="action-title">O'qituvchilar</div>
+                                <div class="action-desc">O'qituvchilar ro'yxati</div>
+                            </div>
+                            
+                            <div class="action-card" onclick="showPage('announcements')">
+                                <div class="action-icon">
+                                    <i class="fas fa-bullhorn"></i>
+                                </div>
+                                <div class="action-title">E'lonlar</div>
+                                <div class="action-desc">Yangiliklarni ko'ring</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Timetable Page -->
+                <div class="page-content" id="timetablePage">
+                    <div class="dashboard-header">
+                        <h2 class="dashboard-title">Dars Jadvali</h2>
+                        <div class="date-display">1-Hafta</div>
+                    </div>
+                    
+                    <!-- Timetable Content -->
+                    <div class="timetable-container">
+                        <div class="timetable-header">
+                            <h3 id="currentClassName">10-sinf Dars Jadvali</h3>
+                        </div>
+                        <table class="timetable" id="timetable">
+                            <thead>
+                                <tr>
+                                    <th>Vaqt</th>
+                                    <th>Dushanba</th>
+                                    <th>Seshanba</th>
+                                    <th>Chorshanba</th>
+                                    <th>Payshanba</th>
+                                    <th>Juma</th>
+                                </tr>
+                            </thead>
+                            <tbody id="timetableBody">
+                                <!-- Dars jadvali JavaScript orqali to'ldiriladi -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Attendance Page -->
+                <div class="page-content" id="attendancePage">
+                    <div class="dashboard-header">
+                        <h2 class="dashboard-title">Davomat</h2>
+                        <div class="date-display" id="attendanceDate">Yanvar 2024</div>
+                    </div>
+                    
+                    <div class="attendance-container">
+                        <!-- Attendance Stats -->
+                        <div class="attendance-stats">
+                            <div class="attendance-stat-card">
+                                <div style="font-size: 32px; font-weight: 700; color: #27ae60; margin-bottom: 10px;" id="presentDays">22</div>
+                                <div style="color: #6c757d;">Kelgan kunlar</div>
+                            </div>
+                            
+                            <div class="attendance-stat-card">
+                                <div style="font-size: 32px; font-weight: 700; color: #e74c3c; margin-bottom: 10px;" id="absentDays">3</div>
+                                <div style="color: #6c757d;">Qolgan kunlar</div>
+                            </div>
+                            
+                            <div class="attendance-stat-card">
+                                <div style="font-size: 32px; font-weight: 700; color: #f39c12; margin-bottom: 10px;" id="lateDays">2</div>
+                                <div style="color: #6c757d;">Kech qolgan</div>
+                            </div>
+                            
+                            <div class="attendance-stat-card">
+                                <div style="font-size: 32px; font-weight: 700; color: #3498db; margin-bottom: 10px;" id="totalAttendance">88%</div>
+                                <div style="color: #6c757d;">Umumiy davomat</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Attendance Table -->
+                        <div class="attendance-table-container">
+                            <table class="attendance-table">
+                                <thead>
+                                    <tr>
+                                        <th>Sana</th>
+                                        <th>Status</th>
+                                        <th>Sabab</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attendanceTable">
+                                    <!-- Davomat ma'lumotlari JavaScript orqali to'ldiriladi -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Teachers Page -->
+                <div class="page-content" id="teachersPage">
+                    <div class="dashboard-header">
+                        <h2 class="dashboard-title">O'qituvchilar</h2>
+                        <div class="date-display" id="teachersCount">12 ta o'qituvchi</div>
+                    </div>
+                    
+                    <div class="teachers-container">
+                        <div class="teachers-grid" id="teachersGrid">
+                            <!-- O'qituvchilar JavaScript orqali to'ldiriladi -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Announcements Page -->
+                <div class="page-content" id="announcementsPage">
+                    <div class="dashboard-header">
+                        <h2 class="dashboard-title">E'lonlar</h2>
+                        <div class="date-display" id="announcementsCount">5 ta e'lon</div>
+                    </div>
+                    
+                    <div class="announcements-container" id="announcementsList">
+                        <!-- E'lonlar JavaScript orqali to'ldiriladi -->
+                    </div>
+                </div>
+                
+                <!-- Settings Page -->
+                <div class="page-content" id="settingsPage">
+                    <div class="dashboard-header">
+                        <h2 class="dashboard-title">Sozlamalar</h2>
+                        <div class="date-display">Profil sozlamalari</div>
+                    </div>
+                    
+                    <div class="settings-container">
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label class="form-label">Ismingiz</label>
+                                <input type="text" class="form-input" id="settingsName" value="Aliyev Aziz">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Sinf</label>
+                                <select class="form-input" id="settingsClass">
+                                    <option value="1">1-sinf</option>
+                                    <option value="2">2-sinf</option>
+                                    <option value="3">3-sinf</option>
+                                    <option value="4">4-sinf</option>
+                                    <option value="5">5-sinf</option>
+                                    <option value="6">6-sinf</option>
+                                    <option value="7">7-sinf</option>
+                                    <option value="8">8-sinf</option>
+                                    <option value="9">9-sinf</option>
+                                    <option value="10" selected>10-sinf</option>
+                                    <option value="11">11-sinf</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Til</label>
+                                <select class="form-input" id="settingsLanguage">
+                                    <option value="uz" selected>O'zbekcha</option>
+                                    <option value="ru">Русский</option>
+                                    <option value="en">English</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Tema</label>
+                                <select class="form-input" id="settingsTheme">
+                                    <option value="light" selected>Yorqin</option>
+                                    <option value="dark">Qorong'u</option>
+                                    <option value="auto">Avtomatik</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Xabar bildirishlari</label>
+                                <select class="form-input" id="settingsNotifications">
+                                    <option value="all" selected>Barchasi</option>
+                                    <option value="important">Faqat muhimlari</option>
+                                    <option value="none">O'chirilgan</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Davomat hisobi</label>
+                                <select class="form-input" id="settingsAttendance">
+                                    <option value="auto" selected>Avtomatik</option>
+                                    <option value="manual">Qo'lda</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Random ma'lumotlar</label>
+                                <select class="form-input" id="settingsRandom">
+                                    <option value="yes" selected>Ha</option>
+                                    <option value="no">Yo'q</option>
+                                </select>
+                                <small style="color: #6c757d; font-size: 12px;">Har safar kirganda yangi ma'lumotlar</small>
+                            </div>
+                            
+                            <button class="settings-btn" onclick="saveSettings()">
+                                <i class="fas fa-save"></i> Sozlamalarni Saqlash
+                            </button>
+                            
+                            <button class="logout-btn" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i> Butunlay Chiqish
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2024 Maktab Tizimi | Barcha huquqlar himoyalangan</p>
+            <p style="margin-top: 5px; font-size: 12px;">Versiya 5.0 | Random Ma'lumotlar Tizimi</p>
+        </div>
+    </div>
+
+    <script>
+        // Ma'lumotlar bazasi
+        const subjects = [
+            "Ona tili", "Matematika", "Algebra", "Geometriya", "Fizika", 
+            "Kimyo", "Biologiya", "Tarix", "Geografiya", "Ingliz tili",
+            "Informatika", "Jismoniy tarbiya", "Tasviriy san'at", "Musiqa",
+            "Texnologiya", "Tarbiya", "Tabiiy fan", "Adabiyot"
+        ];
+        
+        const teacherNames = [
+            "Aliyeva Malika", "Rasulov Anvar", "Hakimova Zulfiya", "G'afforov Islom",
+            "Karimova Nigora", "Yusupov Sarvar", "Jalilov Komil", "Tursunova Lola",
+            "Ismoilov Shoxrux", "Normatov Rustam", "Qodirov Aziz", "Saidova Nigina",
+            "Xolmatov Bahodir", "Raximova Dilnoza", "Toshmatov Jamshid", "Olimova Sevinch"
+        ];
+        
+        const teacherSubjects = [
+            "Matematika", "Fizika", "Kimyo", "Biologiya", "Ona tili",
+            "Tarix", "Geografiya", "Ingliz tili", "Informatika", "Jismoniy tarbiya"
+        ];
+        
+        const announcementTitles = [
+            "Yangi o'quv yili boshlanishi",
+            "Matematika olimpiadasi",
+            "Sport musobaqalari",
+            "Kitob o'qish tanlovi",
+            "Dars jadvali o'zgarishi",
+            "Bayram tadbiri",
+            "Ekskursiya",
+            "O'qituvchilar kuni",
+            "Mustaqillik kuni",
+            "Yangi kutubxona ochilishi"
+        ];
+        
+        const announcementContents = [
+            "Yangi o'quv yili 1-sentyabr kuni boshlanadi.",
+            "Maktab ichi matematika olimpiadasi bo'lib o'tadi.",
+            "Futbol va voleybol bo'yicha musobaqalar.",
+            "Kitob o'qish bo'yicha tanlov o'tkaziladi.",
+            "Dars jadvalida ba'zi o'zgarishlar bo'lishi mumkin.",
+            "Bayram munosabati bilan tantana o'tkaziladi.",
+            "Tarixiy joylarga ekskursiya tashkil etiladi.",
+            "O'qituvchilar kuni nishonlanadi.",
+            "Mustaqillik kuni bayrami o'tkaziladi.",
+            "Yangi kutubxona ochilishi bo'lib o'tadi."
+        ];
+        
+        const absenceReasons = [
+            "Kasallik", "Oilaviy sabab", "Transport muammosi", "Shaxsiy sabab",
+            "Sport musobaqasi", "Olimpiada", "Sayohat", "Tibbiy ko'rik"
+        ];
+        
+        // Dars vaqtlari
+        const lessonTimes = [
+            "08:30 - 09:10",
+            "09:20 - 10:00", 
+            "10:10 - 10:50",
+            "11:00 - 11:40",
+            "11:50 - 12:30",
+            "12:40 - 13:20"
+        ];
+        
+        // O'zgaruvchilar
+        let currentUser = {
+            name: "",
+            class: null,
+            avatar: ""
+        };
+        
+        let useRandomData = true;
+        let currentData = {};
+        
+        // Random generator funksiyalari
+        function getRandomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+        
+        function getRandomElement(array) {
+            return array[Math.floor(Math.random() * array.length)];
+        }
+        
+        function getRandomElements(array, count) {
+            const shuffled = [...array].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, count);
+        }
+        
+        // Avatar yaratish
+        function createAvatar(name) {
+            if (!name.trim()) return "??";
+            
+            const words = name.trim().split(' ');
+            if (words.length >= 2) {
+                return (words[0][0] + words[1][0]).toUpperCase();
+            } else if (words[0].length >= 2) {
+                return words[0].substring(0, 2).toUpperCase();
+            } else {
+                return words[0][0].toUpperCase() + words[0][0].toUpperCase();
+            }
+        }
+        
+        // Random dars jadvali yaratish
+        function generateRandomTimetable(classNum) {
+            const timetable = [];
+            
+            // Har bir kun uchun
+            for (let day = 0; day < 5; day++) {
+                const dayLessons = [];
+                let usedSubjects = new Set();
+                
+                // Har bir dars vaqti uchun
+                for (let i = 0; i < lessonTimes.length; i++) {
+                    // Kichik sinflar uchun kamroq fanlar
+                    let availableSubjects;
+                    if (classNum <= 3) {
+                        availableSubjects = ["Ona tili", "Matematika", "Tabiiy fan", "Tarbiya", "Jismoniy tarbiya", "Rasom", "Musiqa"];
+                    } else if (classNum <= 6) {
+                        availableSubjects = subjects.filter(sub => 
+                            !["Kimyo", "Fizika", "Biologiya", "Algebra", "Geometriya"].includes(sub));
+                    } else {
+                        availableSubjects = [...subjects];
+                    }
+                    
+                    // Random fan tanlash
+                    const subject = getRandomElement(availableSubjects);
+                    usedSubjects.add(subject);
+                    
+                    dayLessons.push({
+                        subject: subject,
+                        time: lessonTimes[i]
+                    });
+                }
+                
+                timetable.push(dayLessons);
+            }
+            
+            return timetable;
+        }
+        
+        // Random o'qituvchilar yaratish
+        function generateRandomTeachers() {
+            const teachers = [];
+            const count = getRandomInt(8, 12);
+            
+            for (let i = 0; i < count; i++) {
+                const name = getRandomElement(teacherNames);
+                const subject = getRandomElement(teacherSubjects);
+                const experience = getRandomInt(3, 25);
+                const phone = `90-${getRandomInt(100, 999)}-${getRandomInt(10, 99)}-${getRandomInt(10, 99)}`;
+                const avatar = name.split(' ').map(n => n[0]).join('').toUpperCase();
+                
+                teachers.push({
+                    name: name,
+                    subject: subject,
+                    experience: `${experience} yil`,
+                    phone: phone,
+                    avatar: avatar,
+                    education: "Pedagogika universiteti"
+                });
+            }
+            
+            return teachers;
+        }
+        
+        // Random e'lonlar yaratish
+        function generateRandomAnnouncements() {
+            const announcements = [];
+            const count = getRandomInt(3, 8);
+            const today = new Date();
+            
+            for (let i = 0; i < count; i++) {
+                const daysAgo = getRandomInt(0, 30);
+                const date = new Date(today);
+                date.setDate(date.getDate() - daysAgo);
+                
+                const formattedDate = date.toLocaleDateString('uz-UZ', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+                
+                announcements.push({
+                    title: getRandomElement(announcementTitles),
+                    content: getRandomElement(announcementContents),
+                    date: formattedDate,
+                    author: getRandomElement(["Maktab direktsiyasi", "O'qituvchilar kengashi", "Tarbiyachilar"])
+                });
+            }
+            
+            // Eng yangi e'lonlar birinchi bo'lib chiqishi uchun
+            return announcements.sort((a, b) => new Date(b.date) - new Date(a.date));
+        }
+        
+        // Random davomat ma'lumotlari yaratish
+        function generateRandomAttendance() {
+            const attendance = [];
+            const totalDays = 20;
+            const presentDays = getRandomInt(15, 19);
+            const lateDays = getRandomInt(0, 3);
+            const absentDays = totalDays - presentDays - lateDays;
+            
+            // Kunlar statistikasi
+            const stats = {
+                present: presentDays,
+                absent: absentDays,
+                late: lateDays,
+                total: Math.round((presentDays / totalDays) * 100)
+            };
+            
+            // Har bir kun uchun davomat
+            const today = new Date();
+            for (let i = 0; i < totalDays; i++) {
+                const date = new Date(today);
+                date.setDate(date.getDate() - (totalDays - i));
+                
+                const formattedDate = date.toLocaleDateString('uz-UZ', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long'
+                });
+                
+                let status, reason = "";
+                if (i < presentDays) {
+                    status = "present";
+                } else if (i < presentDays + lateDays) {
+                    status = "late";
+                    reason = getRandomElement(absenceReasons);
+                } else {
+                    status = "absent";
+                    reason = getRandomElement(absenceReasons);
+                }
+                
+                attendance.push({
+                    date: formattedDate,
+                    status: status,
+                    reason: reason
+                });
+            }
+            
+            return { stats, records: attendance };
+        }
+        
+        // Random statistikalar yaratish
+        function generateRandomStats(classNum) {
+            return {
+                totalLessons: classNum <= 5 ? 30 : 36,
+                attendanceRate: getRandomInt(85, 100),
+                averageGrade: (getRandomInt(40, 50) / 10).toFixed(1),
+                notifications: getRandomInt(0, 5)
+            };
+        }
+        
+        // Barcha random ma'lumotlarni yaratish
+        function generateAllRandomData(classNum) {
+            currentData = {
+                timetable: generateRandomTimetable(classNum),
+                teachers: generateRandomTeachers(),
+                announcements: generateRandomAnnouncements(),
+                attendance: generateRandomAttendance(),
+                stats: generateRandomStats(classNum)
+            };
+        }
+        
+        // Sahifalarni boshqarish
+        function showPage(pageId) {
+            // Barcha sahifalarni yashirish
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Barcha nav itemlarni faollashtirish
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Tanlangan sahifani ko'rsatish
+            document.getElementById(pageId + 'Page').classList.add('active');
+            
+            // Tanlangan nav itemni faollashtirish
+            document.querySelector(`.nav-item[data-page="${pageId}"]`).classList.add('active');
+            
+            // Sahifa ma'lumotlarini yangilash
+            updatePageContent(pageId);
+        }
+        
+        // Sahifa kontentini yangilash
+        function updatePageContent(pageId) {
+            switch(pageId) {
+                case 'timetable':
+                    renderTimetable();
+                    break;
+                case 'attendance':
+                    renderAttendance();
+                    break;
+                case 'teachers':
+                    renderTeachers();
+                    break;
+                case 'announcements':
+                    renderAnnouncements();
+                    break;
+            }
+        }
+        
+        // Dars jadvalini chizish
+        function renderTimetable() {
+            const timetableBody = document.getElementById('timetableBody');
+            timetableBody.innerHTML = '';
+            
+            if (!currentUser.class || !currentData.timetable) {
+                timetableBody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 40px; color: #6c757d;">
+                            Dars jadvali topilmadi
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // Sinf nomini yangilash
+            document.getElementById('currentClassName').textContent = `${currentUser.class}-sinf Dars Jadvali`;
+            
+            // Har bir dars vaqti uchun qator
+            for (let i = 0; i < lessonTimes.length; i++) {
+                const row = document.createElement('tr');
+                
+                // Vaqt katakchasi
+                const timeCell = document.createElement('td');
+                timeCell.className = 'time-cell';
+                timeCell.textContent = lessonTimes[i];
+                row.appendChild(timeCell);
+                
+                // Har bir kun uchun dars katakchalari
+                for (let day = 0; day < 5; day++) {
+                    const cell = document.createElement('td');
+                    
+                    if (currentData.timetable[day] && currentData.timetable[day][i]) {
+                        const lesson = currentData.timetable[day][i];
+                        const lessonDiv = document.createElement('div');
+                        lessonDiv.className = 'lesson';
+                        
+                        lessonDiv.innerHTML = `
+                            <div class="lesson-title">${lesson.subject}</div>
+                            <div class="lesson-time">${lesson.time}</div>
+                        `;
+                        
+                        cell.appendChild(lessonDiv);
+                    }
+                    
+                    row.appendChild(cell);
+                }
+                
+                timetableBody.appendChild(row);
+            }
+        }
+        
+        // O'qituvchilarni chizish
+        function renderTeachers() {
+            const teachersGrid = document.getElementById('teachersGrid');
+            teachersGrid.innerHTML = '';
+            
+            if (!currentData.teachers) return;
+            
+            // O'qituvchilar sonini yangilash
+            document.getElementById('teachersCount').textContent = `${currentData.teachers.length} ta o'qituvchi`;
+            
+            currentData.teachers.forEach(teacher => {
+                const teacherCard = document.createElement('div');
+                teacherCard.className = 'teacher-card';
+                
+                teacherCard.innerHTML = `
+                    <div class="teacher-header">
+                        <div class="teacher-avatar">${teacher.avatar}</div>
+                        <div class="teacher-info">
+                            <h4>${teacher.name}</h4>
+                            <div class="teacher-subject">${teacher.subject}</div>
+                        </div>
+                    </div>
+                    <div class="teacher-details">
+                        <div class="teacher-detail">
+                            <i class="fas fa-history"></i>
+                            <span>${teacher.experience} tajriba</span>
+                        </div>
+                        <div class="teacher-detail">
+                            <i class="fas fa-phone"></i>
+                            <span>+998 ${teacher.phone}</span>
+                        </div>
+                        <div class="teacher-detail">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>${teacher.education}</span>
+                        </div>
+                    </div>
+                `;
+                
+                teachersGrid.appendChild(teacherCard);
+            });
+        }
+        
+        // E'lonlarni chizish
+        function renderAnnouncements() {
+            const announcementsList = document.getElementById('announcementsList');
+            announcementsList.innerHTML = '';
+            
+            if (!currentData.announcements) return;
+            
+            // E'lonlar sonini yangilash
+            document.getElementById('announcementsCount').textContent = `${currentData.announcements.length} ta e'lon`;
+            
+            currentData.announcements.forEach(announcement => {
+                const announcementDiv = document.createElement('div');
+                announcementDiv.className = 'announcement-item';
+                
+                announcementDiv.innerHTML = `
+                    <div class="announcement-title">${announcement.title}</div>
+                    <div class="announcement-content">${announcement.content}</div>
+                    <div class="announcement-meta">
+                        <span>${announcement.date}</span>
+                        <span>${announcement.author}</span>
+                    </div>
+                `;
+                
+                announcementsList.appendChild(announcementDiv);
+            });
+        }
+        
+        // Davomatni chizish
+        function renderAttendance() {
+            if (!currentData.attendance) return;
+            
+            const { stats, records } = currentData.attendance;
+            
+            // Statistikani yangilash
+            document.getElementById('presentDays').textContent = stats.present;
+            document.getElementById('absentDays').textContent = stats.absent;
+            document.getElementById('lateDays').textContent = stats.late;
+            document.getElementById('totalAttendance').textContent = `${stats.total}%`;
+            
+            // Jadvalni to'ldirish
+            const attendanceTable = document.getElementById('attendanceTable');
+            attendanceTable.innerHTML = '';
+            
+            records.forEach(record => {
+                const row = document.createElement('tr');
+                
+                // Status classini aniqlash
+                let statusClass = '';
+                let statusText = '';
+                
+                if (record.status === 'present') {
+                    statusClass = 'status-present';
+                    statusText = 'Keldi';
+                } else if (record.status === 'absent') {
+                    statusClass = 'status-absent';
+                    statusText = 'Kelmadi';
+                } else if (record.status === 'late') {
+                    statusClass = 'status-late';
+                    statusText = 'Kechikdi';
+                }
+                
+                row.innerHTML = `
+                    <td>${record.date}</td>
+                    <td>
+                        <span class="attendance-status ${statusClass}">${statusText}</span>
+                    </td>
+                    <td>${record.reason}</td>
+                `;
+                
+                attendanceTable.appendChild(row);
+            });
+        }
+        
+        // Sozlamalarni saqlash
+        function saveSettings() {
+            const newName = document.getElementById('settingsName').value;
+            const newClass = document.getElementById('settingsClass').value;
+            const randomSetting = document.getElementById('settingsRandom').value;
+            
+            if (newName && newClass) {
+                currentUser.name = newName;
+                currentUser.class = parseInt(newClass);
+                currentUser.avatar = createAvatar(newName);
+                
+                // Random ma'lumotlar sozlamasi
+                useRandomData = randomSetting === 'yes';
+                
+                // Foydalanuvchi ma'lumotlarini yangilash
+                document.getElementById('userName').textContent = currentUser.name;
+                document.getElementById('userClass').textContent = `${currentUser.class}-sinf`;
+                document.getElementById('userAvatar').textContent = currentUser.avatar;
+                
+                // Yangi random ma'lumotlar yaratish
+                if (useRandomData) {
+                    generateAllRandomData(currentUser.class);
+                }
+                
+                // Statistikani yangilash
+                if (currentData.stats) {
+                    document.getElementById('totalLessons').textContent = currentData.stats.totalLessons;
+                    document.getElementById('attendanceRate').textContent = `${currentData.stats.attendanceRate}%`;
+                    document.getElementById('averageGrade').textContent = currentData.stats.averageGrade;
+                    document.getElementById('notifications').textContent = currentData.stats.notifications;
+                }
+                
+                // Barcha sahifalarni yangilash
+                updatePageContent('timetable');
+                updatePageContent('attendance');
+                updatePageContent('teachers');
+                updatePageContent('announcements');
+                
+                alert('Sozlamalar muvaffaqiyatli saqlandi! Yangi random ma\'lumotlar yuklandi.');
+            } else {
+                alert('Iltimos, barcha maydonlarni to\'ldiring!');
+            }
+        }
+        
+        // Tizimdan butunlay chiqish
+        function logout() {
+            if (confirm('Tizimdan butunlay chiqishni xohlaysizmi?')) {
+                // Login sahifasiga qaytish
+                document.getElementById('loginScreen').style.display = 'flex';
+                document.getElementById('header').style.display = 'none';
+                document.getElementById('sidebar').style.display = 'none';
+                
+                // Barcha sahifalarni yashirish
+                document.querySelectorAll('.page-content').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Formalarni tozalash
+                document.getElementById('loginName').value = '';
+                document.getElementById('loginClass').value = '';
+                
+                // Ma'lumotlarni tozalash
+                currentUser = { name: "", class: null, avatar: "" };
+                currentData = {};
+            }
+        }
+        
+        // Joriy sanani yangilash
+        function updateCurrentDate() {
+            const now = new Date();
+            const days = ['Yakshanba', 'Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba'];
+            const months = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'];
+            
+            const dateString = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+            document.getElementById('currentDate').textContent = dateString;
+        }
+        
+        // Dasturni ishga tushirish
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sana yangilash
+            updateCurrentDate();
+            
+            // Kirish tugmasi bosilganda
+            document.getElementById('loginBtn').addEventListener('click', function() {
+                const name = document.getElementById('loginName').value.trim();
+                const classNum = document.getElementById('loginClass').value;
+                
+                // Validatsiya
+                if (!name) {
+                    alert('Iltimos, ismingizni kiriting!');
+                    return;
+                }
+                
+                if (!classNum) {
+                    alert('Iltimos, sinfingizni tanlang!');
+                    return;
+                }
+                
+                // Foydalanuvchi ma'lumotlarini saqlash
+                currentUser = {
+                    name: name,
+                    class: parseInt(classNum),
+                    avatar: createAvatar(name)
+                };
+                
+                // Sozlamalar formasi uchun qiymatlarni o'rnatish
+                document.getElementById('settingsName').value = name;
+                document.getElementById('settingsClass').value = classNum;
+                
+                // Random ma'lumotlar yaratish
+                generateAllRandomData(currentUser.class);
+                
+                // Ko'rinishlarni o'zgartirish
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('header').style.display = 'flex';
+                document.getElementById('sidebar').style.display = 'block';
+                document.getElementById('dashboardPage').classList.add('active');
+                
+                // Foydalanuvchi ma'lumotlarini yangilash
+                document.getElementById('userName').textContent = currentUser.name;
+                document.getElementById('userClass').textContent = `${currentUser.class}-sinf`;
+                document.getElementById('userAvatar').textContent = currentUser.avatar;
+                
+                // Statistikani yangilash
+                if (currentData.stats) {
+                    document.getElementById('totalLessons').textContent = currentData.stats.totalLessons;
+                    document.getElementById('attendanceRate').textContent = `${currentData.stats.attendanceRate}%`;
+                    document.getElementById('averageGrade').textContent = currentData.stats.averageGrade;
+                    document.getElementById('notifications').textContent = currentData.stats.notifications;
+                }
+            });
+            
+            // Nav itemlar uchun hodisa qo'shish
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                });
+            });
+            
+            // Enter tugmasi bosilganda ham kirish ishlashi
+            document.getElementById('loginName').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    document.getElementById('loginBtn').click();
+                }
+            });
+            
+            console.log("Maktab Tizimi yuklandi - Random Ma'lumotlar bilan");
+        });
+    </script>
+</body>
+</html>

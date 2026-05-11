@@ -3,80 +3,558 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>O'quvchilar Reyting Baholash Tizimi</title>
+    <title>Javlon Xayitboyev | Frontend Developer</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="index.css">
 </head>
 <style>
-    /* Asosiy CSS fayli */
-:root {
-    --primary-color: #2c3e50;
-    --secondary-color: #3498db;
-    --accent-color: #1abc9c;
-    --light-color: #ecf0f1;
-    --dark-color: #2c3e50;
-    --danger-color: #e74c3c;
-    --success-color: #27ae60;
-    --warning-color: #f39c12;
-    --info-color: #3498db;
-    --gray-color: #95a5a6;
-    --border-color: #ddd;
-    --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-    --radius: 10px;
+    :root {
+            --primary: #6C63FF;
+            --primary-dark: #554fd8;
+            --secondary: #2D2B55;
+            --accent: #FF6584;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --gray: #6C757D;
+            --success: #4CAF50;
+            --gradient: linear-gradient(135deg, #6C63FF 0%, #FF6584 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+     
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+      
+        .hero {
+            padding: 180px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 20%, rgba(108, 99, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(255, 101, 132, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 30%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text h2 {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: #aaa;
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(108, 99, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(108, 99, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .code-window {
+            background: var(--secondary);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .window-header {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .window-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #FF5F56; }
+        .dot-yellow { background: #FFBD2E; }
+        .dot-green { background: #27CA3F; }
+
+        .code-content {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .code-line {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .line-number {
+            color: var(--gray);
+            min-width: 30px;
+            text-align: right;
+        }
+
+        .tag { color: #FF6584; }
+        .attr { color: #6C63FF; }
+        .value { color: #4CAF50; }
+        .text { color: #fff; }
+
+      
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .profile-img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .tech-item {
+            background: rgba(108, 99, 255, 0.1);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 500;
+            border: 1px solid rgba(108, 99, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .tech-item:hover {
+            background: rgba(108, 99, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+
+        .top{
+            margin-top: 30px;
+        }
+        .about-text p {
+            font-size: 18px;
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+     
+        .skills-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .skill-category {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .skill-category h3 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+
+        .skill-item {
+            margin-bottom: 25px;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .skill-name {
+            font-weight: 500;
+        }
+
+        .skill-percentage {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 4px;
+            width: 0;
+            animation: fillBar 1.5s ease-out forwards;
+        }
+
+        @keyframes fillBar {
+            to { width: var(--progress); }
+        }
+
+    
+      .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
 
-body {
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-    min-height: 100vh;
-    color: var(--dark-color);
-}
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: var(--primary);
+        }
 
-/* Kirish sahifasi */
-.auth-page {
+        .project-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.1);
+        }
+
+        .project-content {
+            padding: 30px;
+            gap: 10px;
+        }
+
+        .project-title {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--light);
+        }
+
+        .project-desc {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tech-tag {
+            background: rgba(108, 99, 255, 0.1);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: var(--primary);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .project-link {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+
+        .project-link:hover {
+            color: var(--primary);
+        }
+
+      /* Modal styling */
+.project-modal {
     display: none;
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-    z-index: 1000;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 2000;
     overflow-y: auto;
 }
-
-.auth-page.active-page {
-    display: block;
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
 }
-
-.auth-container {
+.project-modal.active {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    padding: 20px;
 }
 
-.auth-box {
-    background-color: white;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    width: 100%;
-    max-width: 500px;
-    padding: 40px;
-    animation: slideUp 0.5s ease;
+.modal-content {
+    background: var(--dark);
+    border-radius: 20px;
+    width: 90%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid var(--primary);
+    animation: modalSlideIn 0.3s ease;
 }
 
-@keyframes slideUp {
+@keyframes modalSlideIn {
     from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(-50px);
     }
     to {
         opacity: 1;
@@ -84,3749 +562,1177 @@ body {
     }
 }
 
-.auth-box .logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-    margin-bottom: 30px;
-}
-
-.auth-box .logo i {
-    font-size: 3rem;
-    color: var(--accent-color);
-}
-
-.auth-box .logo h1 {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--primary-color);
-    text-align: center;
-}
-
-.auth-tabs {
-    display: flex;
-    margin-bottom: 30px;
-    border-bottom: 2px solid #eee;
-}
-
-.auth-tab {
-    flex: 1;
-    text-align: center;
-    padding: 15px;
-    cursor: pointer;
-    font-weight: 600;
-    color: var(--gray-color);
-    transition: all 0.3s;
-    border-bottom: 3px solid transparent;
-}
-
-.auth-tab.active {
-    color: var(--secondary-color);
-    border-bottom-color: var(--secondary-color);
-}
-
-.auth-form {
-    display: none;
-}
-
-.auth-form.active-form {
-    display: block;
-}
-
-.auth-form h2 {
-    font-size: 1.5rem;
-    margin-bottom: 25px;
-    color: var(--dark-color);
-    text-align: center;
-}
-
-.form-group {
-    margin-bottom: 20px;
-}
-
-.form-group label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 8px;
-    font-weight: 600;
-    color: var(--dark-color);
-}
-
-.form-group label i {
-    color: var(--secondary-color);
-}
-
-.form-group input {
-    width: 100%;
-    padding: 14px 15px;
-    border: 2px solid var(--border-color);
-    border-radius: var(--radius);
-    font-size: 1rem;
-    transition: all 0.3s;
-}
-
-.form-group input:focus {
-    border-color: var(--secondary-color);
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
-}
-
-.form-group small {
-    display: block;
-    margin-top: 5px;
-    color: var(--gray-color);
-    font-size: 0.85rem;
-}
-
-.auth-btn {
-    width: 100%;
-    padding: 16px;
-    background-color: var(--accent-color);
-    color: white;
-    border: none;
-    border-radius: var(--radius);
-    font-size: 1.1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 10px;
-}
-
-.auth-btn:hover {
-    background-color: #16a085;
-    transform: translateY(-2px);
-    box-shadow: 0 7px 14px rgba(26, 188, 156, 0.3);
-}
-
-.auth-info {
-    margin-top: 25px;
-    padding: 15px;
-    background-color: rgba(52, 152, 219, 0.1);
-    border-radius: var(--radius);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--secondary-color);
-    font-size: 0.95rem;
-}
-
-.auth-info i {
-    font-size: 1.2rem;
-}
-
-/* Asosiy sahifa */
-.main-page {
-    display: none;
-}
-
-.main-page.active-page {
-    display: block;
-}
-
-.container {
-    max-width: 1400px;
-    margin: 20px auto;
-    background-color: white;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    overflow: hidden;
-    min-height: calc(100vh - 40px);
-}
-
-/* Header */
-header {
-    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-    color: white;
-    padding: 20px 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-}
-
-header .logo {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-header .logo i {
-    font-size: 2.5rem;
-}
-
-header .logo h1 {
-    font-size: 1.8rem;
-    font-weight: 700;
-}
-
-.welcome-text {
-    font-size: 0.9rem;
-    opacity: 0.9;
-    margin-top: 3px;
-}
-
-.user-info {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.user-details {
-    text-align: right;
-}
-
-.user-details h3 {
-    font-size: 1.1rem;
-    margin-bottom: 3px;
-}
-
-.user-role {
-    font-size: 0.9rem;
-    opacity: 0.9;
-    background-color: rgba(255, 255, 255, 0.2);
-    padding: 3px 10px;
-    border-radius: 20px;
-    display: inline-block;
-}
-
-.user-info img {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    border: 3px solid var(--accent-color);
-}
-
-.logout-btn {
-    background-color: var(--accent-color);
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 50px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: all 0.3s;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.logout-btn:hover {
-    background-color: #16a085;
-    transform: translateY(-2px);
-}
-
-/* Asosiy kontent */
-.main-content {
-    display: flex;
-    min-height: calc(100vh - 140px);
-}
-
-/* Sidebar */
-.sidebar {
-    width: 280px;
-    background-color: var(--light-color);
-    padding: 30px 20px;
-    border-right: 1px solid var(--border-color);
-    display: flex;
-    flex-direction: column;
-}
-
-.nav-menu {
-    list-style: none;
-    flex: 1;
-}
-
-.nav-item {
-    margin-bottom: 10px;
-}
-
-.nav-link {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 15px 20px;
-    color: var(--dark-color);
-    text-decoration: none;
-    border-radius: var(--radius);
-    transition: all 0.3s;
-    font-weight: 500;
-}
-
-.nav-link:hover {
-    background-color: rgba(52, 152, 219, 0.1);
-    color: var(--secondary-color);
-}
-
-.nav-link.active {
-    background-color: var(--secondary-color);
-    color: white;
-}
-
-.nav-link i {
-    font-size: 1.2rem;
-    width: 24px;
-    text-align: center;
-}
-
-.sidebar-footer {
-    margin-top: auto;
-    padding-top: 20px;
-    border-top: 1px solid var(--border-color);
-}
-
-.system-info h4 {
-    font-size: 1rem;
-    margin-bottom: 15px;
-    color: var(--primary-color);
-}
-
-.stats {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.stat-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.stat-label {
-    font-size: 0.9rem;
-    color: var(--gray-color);
-}
-
-.stat-value {
-    font-weight: 700;
-    color: var(--secondary-color);
-    background-color: rgba(52, 152, 219, 0.1);
-    padding: 3px 10px;
-    border-radius: 20px;
-    font-size: 0.9rem;
-}
-
-/* Kontent maydoni */
-.content-area {
-    flex: 1;
-    padding: 40px;
-    overflow-y: auto;
-}
-
-.page {
-    display: none;
-}
-
-.page.active {
-    display: block;
-    animation: fadeIn 0.5s;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-.page-title {
-    font-size: 2rem;
-    margin-bottom: 30px;
-    color: var(--primary-color);
-    padding-bottom: 10px;
-    border-bottom: 3px solid var(--accent-color);
-    display: inline-block;
-}
-
-.page-title i {
-    margin-right: 10px;
-    color: var(--accent-color);
-}
-
-/* Statistik kartalar */
-.stats-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 20px;
-    margin-bottom: 40px;
-}
-
-.stat-card {
-    background-color: white;
-    border-radius: var(--radius);
-    padding: 25px;
-    box-shadow: var(--shadow);
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    transition: transform 0.3s;
-}
-
-.stat-card:hover {
-    transform: translateY(-5px);
-}
-
-.stat-icon {
-    width: 70px;
-    height: 70px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 1.8rem;
-}
-
-.stat-info h3 {
-    font-size: 1rem;
-    color: var(--gray-color);
-    margin-bottom: 5px;
-}
-
-.stat-number {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--primary-color);
-}
-
-/* Dashboard kontenti */
-.dashboard-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-    margin-top: 40px;
-}
-
-@media (max-width: 1100px) {
-    .dashboard-content {
-        grid-template-columns: 1fr;
-    }
-}
-
-.recent-activity, .top-students {
-    background-color: white;
-    border-radius: var(--radius);
-    padding: 25px;
-    box-shadow: var(--shadow);
-}
-
-.recent-activity h3, .top-students h3 {
-    font-size: 1.3rem;
-    margin-bottom: 20px;
-    color: var(--primary-color);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.recent-activity h3 i, .top-students h3 i {
-    color: var(--accent-color);
-}
-
-.activity-list, .top-list {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.activity-item, .top-item {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 15px;
-    border-radius: var(--radius);
-    background-color: var(--light-color);
-}
-
-.activity-item i, .top-item i {
-    font-size: 1.2rem;
-    color: var(--secondary-color);
-}
-
-.activity-info h4, .top-info h4 {
-    font-size: 1rem;
-    margin-bottom: 5px;
-}
-
-.activity-info p, .top-info p {
-    font-size: 0.9rem;
-    color: var(--gray-color);
-}
-
-.top-rating {
-    margin-left: auto;
-    font-weight: 700;
-    color: var(--accent-color);
-    background-color: rgba(26, 188, 156, 0.1);
-    padding: 5px 15px;
-    border-radius: 20px;
-}
-
-/* Sahifa amallari */
-.page-actions {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.action-btn {
-    background-color: var(--accent-color);
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    border-radius: var(--radius);
-    cursor: pointer;
-    font-weight: 600;
-    transition: all 0.3s;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.action-btn:hover {
-    background-color: #16a085;
-    transform: translateY(-2px);
-}
-
-.search-box {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background-color: var(--light-color);
-    padding: 12px 20px;
-    border-radius: var(--radius);
-    width: 300px;
-}
-
-.search-box i {
-    color: var(--gray-color);
-}
-
-.search-box input {
-    border: none;
-    background: none;
-    outline: none;
-    width: 100%;
-    font-size: 1rem;
-}
-
-/* Jadval */
-.table-container {
-    overflow-x: auto;
-    margin-bottom: 30px;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-}
-
-.data-table {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: white;
-}
-
-.data-table thead {
-    background-color: var(--primary-color);
-    color: white;
-}
-
-.data-table th {
-    padding: 18px 15px;
-    text-align: left;
-    font-weight: 600;
-    font-size: 0.95rem;
-}
-
-.data-table tbody tr {
-    border-bottom: 1px solid var(--border-color);
-    transition: background-color 0.3s;
-}
-
-.data-table tbody tr:hover {
-    background-color: rgba(52, 152, 219, 0.05);
-}
-
-.data-table td {
-    padding: 18px 15px;
-    font-size: 0.95rem;
-}
-
-.rating-badge {
-    display: inline-block;
-    padding: 5px 15px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 600;
-}
-
-.rating-high {
-    background-color: rgba(39, 174, 96, 0.1);
-    color: var(--success-color);
-}
-
-.rating-medium {
-    background-color: rgba(243, 156, 18, 0.1);
-    color: var(--warning-color);
-}
-
-.rating-low {
-    background-color: rgba(231, 76, 60, 0.1);
-    color: var(--danger-color);
-}
-
-.status-badge {
-    display: inline-block;
-    padding: 5px 15px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 600;
-}
-
-.status-active {
-    background-color: rgba(39, 174, 96, 0.1);
-    color: var(--success-color);
-}
-
-.status-inactive {
-    background-color: rgba(149, 165, 166, 0.1);
-    color: var(--gray-color);
-}
-
-.table-actions {
-    display: flex;
-    gap: 10px;
-}
-
-.table-btn {
-    padding: 8px 12px;
-    border: none;
-    border-radius: var(--radius);
-    cursor: pointer;
-    transition: all 0.3s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.9rem;
-}
-
-.table-btn.edit {
-    background-color: rgba(52, 152, 219, 0.1);
-    color: var(--secondary-color);
-}
-
-.table-btn.delete {
-    background-color: rgba(231, 76, 60, 0.1);
-    color: var(--danger-color);
-}
-
-.table-btn.rate {
-    background-color: rgba(26, 188, 156, 0.1);
-    color: var(--accent-color);
-}
-
-.table-btn:hover {
-    transform: translateY(-2px);
-}
-
-/* Paginatsiya */
-.pagination {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    margin-top: 30px;
-}
-
-.pagination-btn {
-    padding: 10px 15px;
-    border: 1px solid var(--border-color);
-    background-color: white;
-    border-radius: var(--radius);
-    cursor: pointer;
-    transition: all 0.3s;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.pagination-btn:hover:not(:disabled) {
-    background-color: var(--secondary-color);
-    color: white;
-    border-color: var(--secondary-color);
-}
-
-.pagination-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.pagination-pages {
-    display: flex;
-    gap: 5px;
-}
-
-.pagination-page {
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius);
-    cursor: pointer;
-    transition: all 0.3s;
-}
-
-.pagination-page.active {
-    background-color: var(--secondary-color);
-    color: white;
-    border-color: var(--secondary-color);
-}
-
-.pagination-page:hover:not(.active) {
-    background-color: var(--light-color);
-}
-
-/* Reyting baholash */
-.rating-controls {
-    display: flex;
-    gap: 30px;
-    margin-bottom: 40px;
-    flex-wrap: wrap;
-}
-
-.control-group {
-    flex: 1;
-    min-width: 250px;
-}
-
-.control-group label {
-    display: block;
-    margin-bottom: 10px;
-    font-weight: 600;
-    color: var(--primary-color);
-}
-
-.form-select, .form-input {
-    width: 100%;
-    padding: 12px 15px;
-    border: 2px solid var(--border-color);
-    border-radius: var(--radius);
-    font-size: 1rem;
-    transition: all 0.3s;
-}
-
-.form-select:focus, .form-input:focus {
-    border-color: var(--secondary-color);
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
-}
-
-.rating-criteria {
-    background-color: white;
-    border-radius: var(--radius);
-    padding: 30px;
-    box-shadow: var(--shadow);
-}
-
-.rating-criteria h3 {
-    font-size: 1.5rem;
-    margin-bottom: 25px;
-    color: var(--primary-color);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.rating-criteria h3 i {
-    color: var(--accent-color);
-}
-
-.criteria-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 25px;
-    margin-bottom: 40px;
-}
-
-.criteria-item {
-    background-color: var(--light-color);
-    border-radius: var(--radius);
-    padding: 25px;
-}
-
-.criteria-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-.criteria-name h4 {
-    font-size: 1.2rem;
-    color: var(--primary-color);
-}
-
-.criteria-name p {
-    font-size: 0.9rem;
-    color: var(--gray-color);
-    margin-top: 5px;
-}
-
-.criteria-weight {
-    font-weight: 700;
-    color: var(--accent-color);
-    background-color: rgba(26, 188, 156, 0.1);
-    padding: 5px 15px;
-    border-radius: 20px;
-}
-
-.rating-slider-container {
-    margin-bottom: 15px;
-}
-
-.rating-slider {
-    width: 100%;
-    height: 10px;
-    border-radius: 5px;
-    background-color: #ddd;
-    outline: none;
-    -webkit-appearance: none;
-}
-
-.rating-slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 25px;
-    height: 25px;
-    border-radius: 50%;
-    background-color: var(--secondary-color);
-    cursor: pointer;
-    border: 3px solid white;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-}
-
-.rating-slider::-moz-range-thumb {
-    width: 25px;
-    height: 25px;
-    border-radius: 50%;
-    background-color: var(--secondary-color);
-    cursor: pointer;
-    border: 3px solid white;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-}
-
-.rating-value-display {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 10px;
-}
-
-.rating-value {
-    font-weight: 700;
-    color: var(--secondary-color);
-    font-size: 1.1rem;
-}
-
-.rating-max {
-    color: var(--gray-color);
-    font-size: 0.9rem;
-}
-
-.rating-summary {
-    background-color: rgba(52, 152, 219, 0.05);
-    border-radius: var(--radius);
-    padding: 25px;
-    margin-bottom: 30px;
-}
-
-.rating-summary h4 {
-    font-size: 1.2rem;
-    margin-bottom: 15px;
-    color: var(--primary-color);
-}
-
-.total-rating {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    margin-bottom: 15px;
-}
-
-.total-rating .rating-value {
-    font-size: 2.5rem;
-    color: var(--accent-color);
-}
-
-.rating-progress {
-    margin-top: 15px;
-}
-
-.progress-bar {
-    width: 100%;
-    height: 20px;
-    background-color: #eee;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-.progress-fill {
-    height: 100%;
-    background: linear-gradient(to right, var(--accent-color), var(--secondary-color));
-    border-radius: 10px;
-    transition: width 0.5s;
-}
-
-.rating-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 15px;
-}
-
-.btn-primary, .btn-secondary, .btn-danger {
-    padding: 14px 30px;
-    border: none;
-    border-radius: var(--radius);
-    cursor: pointer;
-    font-weight: 600;
-    transition: all 0.3s;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 1rem;
-}
-
-.btn-primary {
-    background-color: var(--accent-color);
-    color: white;
-}
-
-.btn-primary:hover {
-    background-color: #16a085;
-    transform: translateY(-2px);
-    box-shadow: 0 7px 14px rgba(26, 188, 156, 0.3);
-}
-
-.btn-secondary {
-    background-color: white;
-    color: var(--dark-color);
-    border: 2px solid var(--border-color);
-}
-
-.btn-secondary:hover {
-    background-color: var(--light-color);
-    transform: translateY(-2px);
-}
-
-.btn-danger {
-    background-color: var(--danger-color);
-    color: white;
-}
-
-.btn-danger:hover {
-    background-color: #c0392b;
-    transform: translateY(-2px);
-    box-shadow: 0 7px 14px rgba(231, 76, 60, 0.3);
-}
-
-/* Natijalar sahifasi */
-.results-filters {
-    display: flex;
-    gap: 20px;
-    margin-bottom: 40px;
-    flex-wrap: wrap;
-    align-items: flex-end;
-}
-
-.filter-group {
-    flex: 1;
-    min-width: 200px;
-}
-
-.results-charts {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-    margin-bottom: 40px;
-}
-
-@media (max-width: 1100px) {
-    .results-charts {
-        grid-template-columns: 1fr;
-    }
-}
-
-.chart-container {
-    background-color: white;
-    border-radius: var(--radius);
-    padding: 25px;
-    box-shadow: var(--shadow);
-}
-
-.chart-container h3 {
-    font-size: 1.3rem;
-    margin-bottom: 20px;
-    color: var(--primary-color);
-}
-
-.chart-wrapper {
-    height: 300px;
-    position: relative;
-}
-
-.detailed-results {
-    background-color: white;
-    border-radius: var(--radius);
-    padding: 25px;
-    box-shadow: var(--shadow);
-}
-
-.detailed-results h3 {
-    font-size: 1.3rem;
-    margin-bottom: 20px;
-    color: var(--primary-color);
-}
-
-/* Sozlamalar sahifasi */
-.settings-tabs {
-    display: flex;
-    border-bottom: 2px solid var(--border-color);
-    margin-bottom: 30px;
-}
-
-.settings-tab {
-    padding: 15px 30px;
-    cursor: pointer;
-    font-weight: 600;
-    color: var(--gray-color);
-    border-bottom: 3px solid transparent;
-    transition: all 0.3s;
-}
-
-.settings-tab.active {
-    color: var(--secondary-color);
-    border-bottom-color: var(--secondary-color);
-}
-
-.settings-tab-content {
-    display: none;
-}
-
-.settings-tab-content.active {
-    display: block;
-    animation: fadeIn 0.5s;
-}
-
-.settings-content h3 {
-    font-size: 1.5rem;
-    margin-bottom: 25px;
-    color: var(--primary-color);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.settings-content h3 i {
-    color: var(--accent-color);
-}
-
-#profile-form, .criteria-settings, .system-settings {
-    background-color: white;
-    border-radius: var(--radius);
-    padding: 30px;
-    box-shadow: var(--shadow);
-    margin-bottom: 30px;
-}
-
-.form-row {
-    display: flex;
-    gap: 20px;
-    margin-bottom: 20px;
-}
-
-@media (max-width: 768px) {
-    .form-row {
-        flex-direction: column;
-        gap: 0;
-    }
-}
-
-.form-row .form-group {
-    flex: 1;
-    margin-bottom: 20px;
-}
-
-.criteria-settings-list {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.criteria-setting-item {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    padding: 20px;
-    border-radius: var(--radius);
-    background-color: var(--light-color);
-}
-
-.criteria-setting-info {
-    flex: 1;
-}
-
-.criteria-setting-info h4 {
-    font-size: 1.1rem;
-    margin-bottom: 5px;
-    color: var(--primary-color);
-}
-
-.criteria-setting-info p {
-    font-size: 0.9rem;
-    color: var(--gray-color);
-}
-
-.criteria-weight-input {
-    width: 100px;
-    padding: 10px 15px;
-    border: 2px solid var(--border-color);
-    border-radius: var(--radius);
-    font-size: 1rem;
-    text-align: center;
-}
-
-.system-settings {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-}
-
-.setting-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 25px;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.setting-item:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-}
-
-.setting-info h4 {
-    font-size: 1.1rem;
-    margin-bottom: 5px;
-    color: var(--primary-color);
-}
-
-.setting-info p {
-    font-size: 0.9rem;
-    color: var(--gray-color);
-}
-
-.switch {
-    position: relative;
-    display: inline-block;
-    width: 60px;
-    height: 34px;
-}
-
-.switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-}
-
-.slider {
-    position: absolute;
-    cursor: pointer;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: #ccc;
-    transition: .4s;
-    border-radius: 34px;
-}
-
-.slider:before {
-    position: absolute;
-    content: "";
-    height: 26px;
-    width: 26px;
-    left: 4px;
-    bottom: 4px;
-    background-color: white;
-    transition: .4s;
-    border-radius: 50%;
-}
-
-input:checked + .slider {
-    background-color: var(--accent-color);
-}
-
-input:checked + .slider:before {
-    transform: translateX(26px);
-}
-
-.danger-zone {
-    margin-top: 40px;
-    padding: 30px;
-    background-color: rgba(231, 76, 60, 0.05);
-    border-radius: var(--radius);
-    border: 2px solid rgba(231, 76, 60, 0.2);
-}
-
-.danger-zone h4 {
-    font-size: 1.3rem;
-    margin-bottom: 15px;
-    color: var(--danger-color);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.danger-zone p {
-    margin-bottom: 20px;
-    color: var(--gray-color);
-}
-
-/* Yordam sahifasi */
-.help-content {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-}
-
-.help-section {
-    background-color: white;
-    border-radius: var(--radius);
-    padding: 30px;
-    box-shadow: var(--shadow);
-}
-
-.help-section h3 {
-    font-size: 1.5rem;
-    margin-bottom: 20px;
-    color: var(--primary-color);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.help-section h3 i {
-    color: var(--accent-color);
-}
-
-.help-section p {
-    line-height: 1.6;
-    margin-bottom: 15px;
-    color: var(--dark-color);
-}
-
-.help-section ul {
-    padding-left: 20px;
-    margin-bottom: 15px;
-}
-
-.help-section li {
-    line-height: 1.6;
-    margin-bottom: 8px;
-    color: var(--dark-color);
-}
-
-.contact-info {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    margin-top: 20px;
-}
-
-.contact-info p {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 0;
-}
-
-.contact-info i {
-    color: var(--secondary-color);
-    width: 20px;
-}
-
-/* Footer */
-footer {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 20px 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-footer p {
-    font-size: 0.9rem;
-}
-
-.version {
-    background-color: rgba(255, 255, 255, 0.1);
-    padding: 5px 15px;
-    border-radius: 20px;
-    font-size: 0.8rem;
-}
-
-/* Modal oyna */
-.modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    z-index: 2000;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.modal.active {
-    display: flex;
-    animation: fadeIn 0.3s;
-}
-
-.modal-content {
-    background-color: white;
-    border-radius: var(--radius);
-    width: 100%;
-    max-width: 600px;
-    max-height: 90vh;
-    overflow-y: auto;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
-    animation: slideUp 0.3s;
-}
-
 .modal-header {
+    padding: 25px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 25px 30px;
-    border-bottom: 1px solid var(--border-color);
 }
 
 .modal-header h3 {
-    font-size: 1.5rem;
-    color: var(--primary-color);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.modal-header h3 i {
-    color: var(--accent-color);
+    font-size: 24px;
+    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .modal-close {
     background: none;
     border: none;
-    font-size: 1.8rem;
+    color: var(--light);
+    font-size: 32px;
     cursor: pointer;
-    color: var(--gray-color);
     transition: color 0.3s;
-    line-height: 1;
 }
 
 .modal-close:hover {
-    color: var(--danger-color);
+    color: var(--accent);
 }
 
 .modal-body {
     padding: 30px;
 }
 
-.modal-footer {
-    padding: 20px 30px;
-    border-top: 1px solid var(--border-color);
-    display: flex;
-    justify-content: flex-end;
+/* Project slider */
+.project-slider {
+    margin-bottom: 30px;
+}
+
+.slider-img {
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.slider-caption {
+    text-align: center;
+    color: #aaa;
+    font-style: italic;
+}
+
+/* Project details */
+.project-details h4 {
+    color: var(--primary);
+    margin: 25px 0 15px;
+    font-size: 20px;
+}
+
+.features-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 15px;
+    margin: 20px 0;
 }
 
-/* Responsivlik */
-@media (max-width: 1200px) {
-    .container {
-        margin: 10px;
-        min-height: calc(100vh - 20px);
-    }
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: rgba(108, 99, 255, 0.05);
+    border-radius: 10px;
+    border-left: 4px solid var(--primary);
 }
 
-@media (max-width: 992px) {
-    .main-content {
-        flex-direction: column;
-    }
-    
-    .sidebar {
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid var(--border-color);
-        padding: 20px;
-    }
-    
-    .nav-menu {
-        display: flex;
-        overflow-x: auto;
-        gap: 10px;
-        padding-bottom: 10px;
-    }
-    
-    .nav-item {
-        margin-bottom: 0;
-        flex-shrink: 0;
-    }
-    
-    .nav-link span {
-        white-space: nowrap;
-    }
-    
-    .sidebar-footer {
-        display: none;
-    }
+.feature-item i {
+    color: #4CAF50;
 }
 
-@media (max-width: 768px) {
-    header {
-        padding: 20px;
-        flex-direction: column;
-        gap: 20px;
-        text-align: center;
-    }
-    
-    .user-info {
-        flex-direction: column;
-        text-align: center;
-    }
-    
-    .user-details {
-        text-align: center;
-    }
-    
-    .content-area {
-        padding: 20px;
-    }
-    
-    .page-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-    
-    .search-box {
-        width: 100%;
-    }
-    
-    .rating-controls {
-        flex-direction: column;
-    }
-    
-    .results-filters {
-        flex-direction: column;
-    }
-    
-    .filter-group {
-        width: 100%;
-    }
-    
-    footer {
-        flex-direction: column;
-        text-align: center;
-        padding: 20px;
-    }
+.tech-stack-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
 }
 
-@media (max-width: 576px) {
-    .auth-box {
-        padding: 25px;
-    }
-    
-    .auth-box .logo {
-        flex-direction: column;
-        text-align: center;
-    }
-    
-    .stats-cards {
-        grid-template-columns: 1fr;
-    }
-    
-    .criteria-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .rating-actions {
-        flex-direction: column;
-    }
-    
-    .btn-primary, .btn-secondary, .btn-danger {
-        width: 100%;
-        justify-content: center;
-    }
-    
-    .modal-content {
-        margin: 10px;
-    }
-    
-    .modal-body {
-        padding: 20px;
-    }
-    
-    .modal-footer {
-        flex-direction: column;
-    }
-    
-    .modal-footer button {
-        width: 100%;
-        justify-content: center;
-    }
+.tech-badge {
+    background: rgba(76, 175, 80, 0.1);
+    color: #4CAF50;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 14px;
+    border: 1px solid rgba(76, 175, 80, 0.3);
 }
-</style>
-<body>
-    <!-- Kirish sahifasi -->
-    <div id="auth-page" class="auth-page active-page">
-        <div class="auth-container">
-            <div class="auth-box">
-                <div class="logo">
-                    <i class="fas fa-graduation-cap"></i>
-                    <h1>O'quvchilar Reyting Tizimi</h1>
-                </div>
-                
-                <div class="auth-tabs">
-                    <div class="auth-tab active" id="login-tab">Kirish</div>
-                    <div class="auth-tab" id="register-tab">Ro'yxatdan o'tish</div>
-                </div>
-                
-                <!-- Kirish formasi -->
-                <form id="login-form" class="auth-form active-form">
-                    <h2>O'qtuvchi sifatida kirish</h2>
-                    <div class="form-group">
-                        <label for="login-name">
-                            <i class="fas fa-user"></i> Ism
-                        </label>
-                        <input type="text" id="login-name" placeholder="Ismingizni kiriting" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="login-surname">
-                            <i class="fas fa-users"></i> Familiya
-                        </label>
-                        <input type="text" id="login-surname" placeholder="Familyangizni kiriting" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="login-code">
-                            <i class="fas fa-key"></i> Maxsus kod
-                        </label>
-                        <input type="password" id="login-code" placeholder="Maxsus kodingizni kiriting" required>
-                    </div>
-                    
-                    <button type="submit" class="auth-btn">
-                        <i class="fas fa-sign-in-alt"></i> Tizimga kirish
-                    </button>
-                    
-                    <div class="auth-info">
-                        <i class="fas fa-info-circle"></i>
-                        Faqat ro'yxatdan o'tgan o'qtuvchilar tizimga kira oladi
-                    </div>
-                </form>
-                
-                <!-- Ro'yxatdan o'tish formasi -->
-                <form id="register-form" class="auth-form">
-                    <h2>Yangi o'qtuvchi ro'yxatdan o'tish</h2>
-                    <div class="form-group">
-                        <label for="reg-name">
-                            <i class="fas fa-user"></i> Ism
-                        </label>
-                        <input type="text" id="reg-name" placeholder="Ismingizni kiriting" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="reg-surname">
-                            <i class="fas fa-users"></i> Familiya
-                        </label>
-                        <input type="text" id="reg-surname" placeholder="Familyangizni kiriting" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="reg-phone">
-                            <i class="fas fa-phone"></i> Telefon raqam
-                        </label>
-                        <input type="tel" id="reg-phone" placeholder="+998 XX XXX XX XX" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="reg-email">
-                            <i class="fas fa-envelope"></i> Elektron pochta
-                        </label>
-                        <input type="email" id="reg-email" placeholder="example@mail.com" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="reg-password">
-                            <i class="fas fa-lock"></i> Parol yarating
-                        </label>
-                        <input type="password" id="reg-password" placeholder="Kamida 6 ta belgi" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="reg-code">
-                            <i class="fas fa-key"></i> Maxsus kirish kodi
-                        </label>
-                        <input type="text" id="reg-code" placeholder="O'zingiz belgilaydigan kod" required>
-                        <small>Ushbu koddan keyin tizimga kirishda foydalanasiz</small>
-                    </div>
-                    
-                    <button type="submit" class="auth-btn">
-                        <i class="fas fa-user-plus"></i> Ro'yxatdan o'tish
-                    </button>
-                    
-                    <div class="auth-info">
-                        <i class="fas fa-shield-alt"></i>
-                        Barcha ma'lumotlaringiz xavfsiz saqlanadi
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-    
-    <!-- Asosiy sahifa -->
-    <div id="main-page" class="main-page">
-        <div class="container">
-            <header>
-                <div class="logo">
-                    <i class="fas fa-graduation-cap"></i>
-                    <div>
-                        <h1>O'quvchilar Reyting Tizimi</h1>
-                        <p class="welcome-text" id="welcome-text">Xush kelibsiz!</p>
-                    </div>
-                </div>
-                
-                <div class="user-info">
-                    <div class="user-details">
-                        <h3 id="user-fullname">Ism Familya</h3>
-                        <p class="user-role">O'qtuvchi</p>
-                    </div>
-                    <img src="https://ui-avatars.com/api/?name=Oqtuvchi&background=1abc9c&color=fff" alt="User" id="user-avatar">
-                    <button id="logout-btn" class="logout-btn">
-                        <i class="fas fa-sign-out-alt"></i> Chiqish
-                    </button>
-                </div>
-            </header>
-            
-            <div class="main-content">
-                <nav class="sidebar">
-                    <ul class="nav-menu">
-                        <li class="nav-item">
-                            <a href="#" class="nav-link active" data-page="dashboard">
-                                <i class="fas fa-tachometer-alt"></i>
-                                <span>Boshqaruv paneli</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link" data-page="students">
-                                <i class="fas fa-user-graduate"></i>
-                                <span>O'quvchilar ro'yxati</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link" data-page="rating">
-                                <i class="fas fa-chart-line"></i>
-                                <span>Reyting baholash</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link" data-page="results">
-                                <i class="fas fa-poll"></i>
-                                <span>Natijalar va hisobotlar</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link" data-page="settings">
-                                <i class="fas fa-cogs"></i>
-                                <span>Sozlamalar</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link" data-page="help">
-                                <i class="fas fa-question-circle"></i>
-                                <span>Yordam</span>
-                            </a>
-                        </li>
-                    </ul>
-                    
-                    <div class="sidebar-footer">
-                        <div class="system-info">
-                            <h4>Tizim statistikasi</h4>
-                            <div class="stats">
-                                <div class="stat-item">
-                                    <span class="stat-label">O'quvchilar:</span>
-                                    <span class="stat-value" id="total-students">0</span>
-                                </div>
-                                <div class="stat-item">
-                                    <span class="stat-label">Baholangan:</span>
-                                    <span class="stat-value" id="rated-students">0</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </nav>
-                
-                <main class="content-area">
-                    <!-- Boshqaruv paneli -->
-                    <div id="dashboard-page" class="page active">
-                        <h2 class="page-title">
-                            <i class="fas fa-tachometer-alt"></i> Boshqaruv paneli
-                        </h2>
-                        
-                        <div class="stats-cards">
-                            <div class="stat-card">
-                                <div class="stat-icon" style="background-color: #3498db;">
-                                    <i class="fas fa-user-graduate"></i>
-                                </div>
-                                <div class="stat-info">
-                                    <h3>Jami o'quvchilar</h3>
-                                    <p class="stat-number" id="total-students-card">0</p>
-                                </div>
-                            </div>
-                            
-                            <div class="stat-card">
-                                <div class="stat-icon" style="background-color: #2ecc71;">
-                                    <i class="fas fa-check-circle"></i>
-                                </div>
-                                <div class="stat-info">
-                                    <h3>Baholanganlar</h3>
-                                    <p class="stat-number" id="rated-students-card">0</p>
-                                </div>
-                            </div>
-                            
-                            <div class="stat-card">
-                                <div class="stat-icon" style="background-color: #e74c3c;">
-                                    <i class="fas fa-clock"></i>
-                                </div>
-                                <div class="stat-info">
-                                    <h3>Baholanmaganlar</h3>
-                                    <p class="stat-number" id="unrated-students-card">0</p>
-                                </div>
-                            </div>
-                            
-                            <div class="stat-card">
-                                <div class="stat-icon" style="background-color: #9b59b6;">
-                                    <i class="fas fa-star"></i>
-                                </div>
-                                <div class="stat-info">
-                                    <h3>O'rtacha reyting</h3>
-                                    <p class="stat-number" id="average-rating">0.0</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="dashboard-content">
-                            <div class="recent-activity">
-                                <h3><i class="fas fa-history"></i> So'nggi faollik</h3>
-                                <div class="activity-list" id="activity-list">
-                                    <!-- Faollik ro'yxati -->
-                                </div>
-                            </div>
-                            
-                            <div class="top-students">
-                                <h3><i class="fas fa-trophy"></i> Eng yuqori reytingli o'quvchilar</h3>
-                                <div class="top-list" id="top-students-list">
-                                    <!-- Top o'quvchilar ro'yxati -->
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- O'quvchilar ro'yxati -->
-                    <div id="students-page" class="page">
-                        <h2 class="page-title">
-                            <i class="fas fa-user-graduate"></i> O'quvchilar ro'yxati
-                        </h2>
-                        
-                        <div class="page-actions">
-                            <button class="action-btn" id="add-student-btn">
-                                <i class="fas fa-plus"></i> Yangi o'quvchi qo'shish
-                            </button>
-                            <div class="search-box">
-                                <i class="fas fa-search"></i>
-                                <input type="text" id="student-search" placeholder="O'quvchi qidirish...">
-                            </div>
-                        </div>
-                        
-                        <div class="table-container">
-                            <table class="data-table">
-                                <thead>
-                                    <tr>
-                                        <th>№</th>
-                                        <th>Ism</th>
-                                        <th>Familiya</th>
-                                        <th>Guruh</th>
-                                        <th>O'rtacha reyting</th>
-                                        <th>Holati</th>
-                                        <th>Amallar</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="students-table-body">
-                                    <!-- O'quvchilar jadvali -->
-                                </tbody>
-                            </table>
-                        </div>
-                        
-                        <div class="pagination" id="students-pagination">
-                            <!-- Paginatsiya -->
-                        </div>
-                    </div>
-                    
-                    <!-- Reyting baholash -->
-                    <div id="rating-page" class="page">
-                        <h2 class="page-title">
-                            <i class="fas fa-chart-line"></i> O'quvchilarni baholash
-                        </h2>
-                        
-                        <div class="rating-controls">
-                            <div class="control-group">
-                                <label for="student-select">O'quvchini tanlang:</label>
-                                <select id="student-select" class="form-select">
-                                    <!-- O'quvchilar ro'yxati -->
-                                </select>
-                            </div>
-                            
-                            <div class="control-group">
-                                <label for="rating-date">Baholash sanasi:</label>
-                                <input type="date" id="rating-date" class="form-input">
-                            </div>
-                        </div>
-                        
-                        <div class="rating-criteria">
-                            <h3><i class="fas fa-list-check"></i> Baholash mezonlari</h3>
-                            
-                            <div class="criteria-grid" id="criteria-container">
-                                <!-- Baholash mezonlari -->
-                            </div>
-                            
-                            <div class="rating-summary">
-                                <h4>Umumiy reyting:</h4>
-                                <div class="total-rating">
-                                    <span class="rating-value" id="total-rating-value">0</span>
-                                    <span class="rating-max">/ 100</span>
-                                </div>
-                                <div class="rating-progress">
-                                    <div class="progress-bar">
-                                        <div class="progress-fill" id="rating-progress-fill" style="width: 0%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="rating-actions">
-                                <button class="btn-secondary" id="reset-rating-btn">
-                                    <i class="fas fa-redo"></i> Tozalash
-                                </button>
-                                <button class="btn-primary" id="save-rating-btn">
-                                    <i class="fas fa-save"></i> Baholashni saqlash
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Natijalar va hisobotlar -->
-                    <div id="results-page" class="page">
-                        <h2 class="page-title">
-                            <i class="fas fa-poll"></i> Natijalar va hisobotlar
-                        </h2>
-                        
-                        <div class="results-filters">
-                            <div class="filter-group">
-                                <label for="results-group">Guruhni tanlang:</label>
-                                <select id="results-group" class="form-select">
-                                    <option value="all">Barcha guruhlar</option>
-                                    <option value="1">Guruh 1</option>
-                                    <option value="2">Guruh 2</option>
-                                    <option value="3">Guruh 3</option>
-                                </select>
-                            </div>
-                            
-                            <div class="filter-group">
-                                <label for="results-period">Davr:</label>
-                                <select id="results-period" class="form-select">
-                                    <option value="week">Haftalik</option>
-                                    <option value="month" selected>Oylik</option>
-                                    <option value="quarter">Choraklik</option>
-                                    <option value="year">Yillik</option>
-                                </select>
-                            </div>
-                            
-                            <button class="btn-primary" id="generate-report-btn">
-                                <i class="fas fa-file-export"></i> Hisobot yuklash
-                            </button>
-                        </div>
-                        
-                        <div class="results-charts">
-                            <div class="chart-container">
-                                <h3>O'quvchilar reytingi</h3>
-                                <div class="chart-wrapper">
-                                    <canvas id="ratings-chart"></canvas>
-                                </div>
-                            </div>
-                            
-                            <div class="chart-container">
-                                <h3>Mezonlar bo'yicha o'rtacha baholar</h3>
-                                <div class="chart-wrapper">
-                                    <canvas id="criteria-chart"></canvas>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="detailed-results">
-                            <h3>Batafsil natijalar</h3>
-                            <div class="table-container">
-                                <table class="data-table">
-                                    <thead>
-                                        <tr>
-                                            <th>O'quvchi</th>
-                                            <th>Bilim darajasi</th>
-                                            <th>Faollik</th>
-                                            <th>Vazifalar</th>
-                                            <th>Jamoaviy ish</th>
-                                            <th>Imtihon</th>
-                                            <th>Umumiy</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="detailed-results-body">
-                                        <!-- Natijalar jadvali -->
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Sozlamalar -->
-                    <div id="settings-page" class="page">
-                        <h2 class="page-title">
-                            <i class="fas fa-cogs"></i> Sozlamalar
-                        </h2>
-                        
-                        <div class="settings-tabs">
-                            <div class="settings-tab active" data-tab="profile">Profil</div>
-                            <div class="settings-tab" data-tab="criteria">Baholash mezonlari</div>
-                            <div class="settings-tab" data-tab="system">Tizim sozlamalari</div>
-                        </div>
-                        
-                        <div class="settings-content">
-                            <!-- Profil sozlamalari -->
-                            <div id="profile-tab" class="settings-tab-content active">
-                                <h3><i class="fas fa-user-cog"></i> Shaxsiy ma'lumotlar</h3>
-                                <form id="profile-form">
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label for="settings-name">Ism</label>
-                                            <input type="text" id="settings-name" class="form-input">
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="settings-surname">Familiya</label>
-                                            <input type="text" id="settings-surname" class="form-input">
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label for="settings-email">Elektron pochta</label>
-                                            <input type="email" id="settings-email" class="form-input">
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="settings-phone">Telefon raqam</label>
-                                            <input type="tel" id="settings-phone" class="form-input">
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="form-group">
-                                        <label for="settings-code">Maxsus kirish kodi</label>
-                                        <input type="text" id="settings-code" class="form-input">
-                                        <small>Ushbu koddan tizimga kirishda foydalanasiz</small>
-                                    </div>
-                                    
-                                    <button type="submit" class="btn-primary">
-                                        <i class="fas fa-save"></i> O'zgarishlarni saqlash
-                                    </button>
-                                </form>
-                            </div>
-                            
-                            <!-- Baholash mezonlari -->
-                            <div id="criteria-tab" class="settings-tab-content">
-                                <h3><i class="fas fa-list-check"></i> Baholash mezonlarini sozlash</h3>
-                                <div class="criteria-settings" id="criteria-settings">
-                                    <!-- Mezonlar sozlamalari -->
-                                </div>
-                                <button class="btn-primary" id="save-criteria-btn">
-                                    <i class="fas fa-save"></i> Mezonlarni saqlash
-                                </button>
-                            </div>
-                            
-                            <!-- Tizim sozlamalari -->
-                            <div id="system-tab" class="settings-tab-content">
-                                <h3><i class="fas fa-sliders-h"></i> Tizim sozlamalari</h3>
-                                <div class="system-settings">
-                                    <div class="setting-item">
-                                        <div class="setting-info">
-                                            <h4>Avtomatik saqlash</h4>
-                                            <p>Baholarni avtomatik ravishda saqlash</p>
-                                        </div>
-                                        <label class="switch">
-                                            <input type="checkbox" id="auto-save" checked>
-                                            <span class="slider"></span>
-                                        </label>
-                                    </div>
-                                    
-                                    <div class="setting-item">
-                                        <div class="setting-info">
-                                            <h4>Bildirishnomalar</h4>
-                                            <p>Yangi o'quvchilar va baholanmaganlar haqida bildirishnomalar</p>
-                                        </div>
-                                        <label class="switch">
-                                            <input type="checkbox" id="notifications" checked>
-                                            <span class="slider"></span>
-                                        </label>
-                                    </div>
-                                    
-                                    <div class="setting-item">
-                                        <div class="setting-info">
-                                            <h4>Til</h4>
-                                            <p>Tizim tilini tanlash</p>
-                                        </div>
-                                        <select id="language-select" class="form-select">
-                                            <option value="uz">O'zbekcha</option>
-                                            <option value="ru">Русский</option>
-                                            <option value="en">English</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                
-                                <div class="danger-zone">
-                                    <h4><i class="fas fa-exclamation-triangle"></i> Xavfli sozlamalar</h4>
-                                    <p>Ushbu amallarni bajarish tizim ma'lumotlariga ta'sir ko'rsatishi mumkin</p>
-                                    <button class="btn-danger" id="reset-data-btn">
-                                        <i class="fas fa-trash"></i> Barcha ma'lumotlarni tozalash
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Yordam -->
-                    <div id="help-page" class="page">
-                        <h2 class="page-title">
-                            <i class="fas fa-question-circle"></i> Yordam
-                        </h2>
-                        
-                        <div class="help-content">
-                            <div class="help-section">
-                                <h3><i class="fas fa-info-circle"></i> Tizim haqida</h3>
-                                <p>Ushbu tizim o'qtuvchilarga o'quvchilarni baholash va ularning reytingini kuzatish imkoniyatini beradi. Tizim faqat ro'yxatdan o'tgan o'qtuvchilar uchun ochiq.</p>
-                            </div>
-                            
-                            <div class="help-section">
-                                <h3><i class="fas fa-key"></i> Kirish tizimi</h3>
-                                <p>Tizimga kirish uchun ro'yxatdan o'tishingiz kerak. Ro'yxatdan o'tishda ism, familiya, elektron pochta va maxsus kirish kodi kiritiladi. Keyinchalik tizimga kirishda ism, familiya va maxsus kodingizdan foydalanasiz.</p>
-                            </div>
-                            
-                            <div class="help-section">
-                                <h3><i class="fas fa-star"></i> Baholash tizimi</h3>
-                                <p>O'quvchilarni 5 ta mezon bo'yicha baholaysiz:</p>
-                                <ul>
-                                    <li><strong>Bilim darajasi</strong> - o'quvchining bilim darajasi</li>
-                                    <li><strong>Faollik</strong> - darsdagi faolligi</li>
-                                    <li><strong>Vazifalar</strong> - bajargan vazifalari sifat</li>
-                                    <li><strong>Jamoaviy ish</strong> - guruhda ishlash qobiliyati</li>
-                                    <li><strong>Imtihon</strong> - imtihon natijalari</li>
-                                </ul>
-                            </div>
-                            
-                            <div class="help-section">
-                                <h3><i class="fas fa-headset"></i> Texnik yordam</h3>
-                                <p>Agar tizimda muammolar yuzaga kelsa, quyidagi ma'lumotlar bilan bog'lanishingiz mumkin:</p>
-                                <div class="contact-info">
-                                    <p><i class="fas fa-envelope"></i> support@rating-system.uz</p>
-                                    <p><i class="fas fa-phone"></i> +998 90 123 45 67</p>
-                                    <p><i class="fas fa-clock"></i> Dushanba - Juma, 9:00 - 18:00</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </main>
-            </div>
-            
-            <footer>
-                <p>&copy; 2023 O'quvchilar Reyting Baholash Tizimi. Barcha huquqlar himoyalangan.</p>
-                <p class="version">Versiya 1.0.0</p>
-            </footer>
-        </div>
-    </div>
 
-    <!-- Modal oynalar -->
-    <div id="add-student-modal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3><i class="fas fa-user-plus"></i> Yangi o'quvchi qo'shish</h3>
-                <button class="modal-close">&times;</button>
-            </div>
-            <div class="modal-body">
-                <form id="add-student-form">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="student-name">Ism *</label>
-                            <input type="text" id="student-name" class="form-input" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="student-surname">Familiya *</label>
-                            <input type="text" id="student-surname" class="form-input" required>
-                        </div>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="student-group">Guruh *</label>
-                            <select id="student-group" class="form-input" required>
-                                <option value="">Guruhni tanlang</option>
-                                <option value="1">Guruh 1</option>
-                                <option value="2">Guruh 2</option>
-                                <option value="3">Guruh 3</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="student-phone">Telefon raqam</label>
-                            <input type="tel" id="student-phone" class="form-input">
-                        </div>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="student-email">Elektron pochta</label>
-                        <input type="email" id="student-email" class="form-input">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="student-notes">Qo'shimcha ma'lumotlar</label>
-                        <textarea id="student-notes" class="form-input" rows="3"></textarea>
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer">
-                <button class="btn-secondary modal-close">Bekor qilish</button>
-                <button class="btn-primary" id="save-student-btn">Saqlash</button>
-            </div>
-        </div>
-    </div>
+.project-links-modal {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script>
-// script.js - Asosiy JavaScript fayli
+/* View details button */
+.view-details-btn {
+    cursor: pointer;
+}
 
-// Global o'zgaruvchilar
-let currentUser = null;
-let students = [];
-let ratings = [];
-let criteria = [];
-let activities = [];
+.project-details ul {
+    list-style: none;
+    padding-left: 20px;
+}
 
-// DOM elementlari
-const authPage = document.getElementById('auth-page');
-const mainPage = document.getElementById('main-page');
-const loginForm = document.getElementById('login-form');
-const registerForm = document.getElementById('register-form');
-const loginTab = document.getElementById('login-tab');
-const registerTab = document.getElementById('register-tab');
-const logoutBtn = document.getElementById('logout-btn');
-const userFullname = document.getElementById('user-fullname');
-const userAvatar = document.getElementById('user-avatar');
-const welcomeText = document.getElementById('welcome-text');
-const navLinks = document.querySelectorAll('.nav-link');
-const pages = document.querySelectorAll('.page');
+.project-details ul li {
+    margin-bottom: 10px;
+    position: relative;
+    padding-left: 25px;
+}
 
-// Kirish sahifasi
-document.addEventListener('DOMContentLoaded', function() {
-    // Test ma'lumotlari
-    initializeTestData();
-    
-    // Kirish va ro'yxatdan o'tish tablari
-    loginTab.addEventListener('click', function() {
-        loginTab.classList.add('active');
-        registerTab.classList.remove('active');
-        loginForm.classList.add('active-form');
-        registerForm.classList.remove('active-form');
-    });
-    
-    registerTab.addEventListener('click', function() {
-        registerTab.classList.add('active');
-        loginTab.classList.remove('active');
-        registerForm.classList.add('active-form');
-        loginForm.classList.remove('active-form');
-    });
-    
-    // Kirish formasi
-    loginForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const name = document.getElementById('login-name').value.trim();
-        const surname = document.getElementById('login-surname').value.trim();
-        const code = document.getElementById('login-code').value.trim();
-        
-        // Foydalanuvchini tekshirish
-        const user = authenticateUser(name, surname, code);
-        
-        if (user) {
-            currentUser = user;
-            loginUser(user);
-            showNotification('Muvaffaqiyatli kirish!', 'success');
-        } else {
-            showNotification('Noto\'g\'ri ma\'lumotlar!', 'error');
+.project-details ul li:before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+}
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
         }
-    });
-    
-    // Ro'yxatdan o'tish formasi
-    registerForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const name = document.getElementById('reg-name').value.trim();
-        const surname = document.getElementById('reg-surname').value.trim();
-        const phone = document.getElementById('reg-phone').value.trim();
-        const email = document.getElementById('reg-email').value.trim();
-        const password = document.getElementById('reg-password').value;
-        const code = document.getElementById('reg-code').value.trim();
-        
-        // Yangi foydalanuvchi yaratish
-        const newUser = registerUser(name, surname, phone, email, password, code);
-        
-        if (newUser) {
-            // Kirish sahifasiga o'tish
-            loginTab.click();
-            document.getElementById('login-name').value = name;
-            document.getElementById('login-surname').value = surname;
-            
-            showNotification('Muvaffaqiyatli ro\'yxatdan o\'tdingiz! Endi tizimga kiring.', 'success');
-        } else {
-            showNotification('Xatolik yuz berdi!', 'error');
-        }
-    });
-    
-    // Chiqish
-    logoutBtn.addEventListener('click', logoutUser);
-    
-    // Navigatsiya
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            
-            // Faol holatni o'zgartirish
-            navLinks.forEach(l => l.classList.remove('active'));
-            this.classList.add('active');
-            
-            // Sahifani ko'rsatish
-            const pageId = this.getAttribute('data-page') + '-page';
-            showPage(pageId);
-        });
-    });
-    
-    // Modal oynalar
-    setupModals();
-    
-    // O'quvchi qo'shish
-    document.getElementById('add-student-btn')?.addEventListener('click', function() {
-        showModal('add-student-modal');
-    });
-    
-    // O'quvchini saqlash
-    document.getElementById('save-student-btn')?.addEventListener('click', function() {
-        addStudent();
-    });
-    
-    // Reytingni saqlash
-    document.getElementById('save-rating-btn')?.addEventListener('click', function() {
-        saveRating();
-    });
-    
-    // Reytingni tozalash
-    document.getElementById('reset-rating-btn')?.addEventListener('click', function() {
-        resetRatingForm();
-    });
-    
-    // Baholash mezonlarini yangilash
-    document.getElementById('save-criteria-btn')?.addEventListener('click', function() {
-        saveCriteria();
-    });
-    
-    // Hisobot yuklash
-    document.getElementById('generate-report-btn')?.addEventListener('click', function() {
-        generateReport();
-    });
-    
-    // Ma'lumotlarni tozalash
-    document.getElementById('reset-data-btn')?.addEventListener('click', function() {
-        if (confirm('Haqiqatan ham barcha ma\'lumotlarni o\'chirmoqchimisiz? Bu amalni bekor qilib bo\'lmaydi.')) {
-            resetAllData();
-        }
-    });
-    
-    // Sozlamalar tablari
-    document.querySelectorAll('.settings-tab').forEach(tab => {
-        tab.addEventListener('click', function() {
-            const tabId = this.getAttribute('data-tab');
-            showSettingsTab(tabId);
-        });
-    });
-    
-    // Profil ma'lumotlarini saqlash
-    document.getElementById('profile-form')?.addEventListener('submit', function(e) {
-        e.preventDefault();
-        saveProfile();
-    });
-    
-    // Baholash mezonlari uchun sliderga eshitishchi qo'shish
-    document.querySelectorAll('.rating-slider').forEach(slider => {
-        slider.addEventListener('input', updateRatingSummary);
-    });
-    
-    // Dastlabki yuklash
-    if (isUserLoggedIn()) {
-        const user = getCurrentUserFromStorage();
-        if (user) {
-            currentUser = user;
-            loginUser(user, true);
-        }
-    }
-    
-    // Baholash mezonlarini yuklash
-    loadCriteria();
-    
-    // O'quvchilarni yuklash
-    loadStudents();
-    
-    // Dastlabki sahifani ko'rsatish
-    showPage('dashboard-page');
-});
 
-// Test ma'lumotlarini yaratish
-function initializeTestData() {
-    // Foydalanuvchilar
-    if (!localStorage.getItem('users')) {
-        const users = [
-            {
-                id: 1,
-                name: "Ali",
-                surname: "Valiyev",
-                phone: "+998901234567",
-                email: "ali@example.com",
-                password: "password123",
-                code: "12345",
-                registeredAt: new Date().toISOString()
-            },
-            {
-                id: 2,
-                name: "Gulnoz",
-                surname: "Rahimova",
-                phone: "+998901234568",
-                email: "gulnoz@example.com",
-                password: "password123",
-                code: "54321",
-                registeredAt: new Date().toISOString()
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(108, 99, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--primary);
+        }
+
+        .contact-details h4 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .contact-details p {
+            color: #aaa;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            font-size: 20px;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background: var(--gradient);
+            transform: translateY(-5px);
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--light);
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+      
+        .footer {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .copyright {
+            color: var(--gray);
+        }
+
+    
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+     
+        @media (max-width: 992px) {
+            .hero-content,
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                text-align: center;
             }
-        ];
-        localStorage.setItem('users', JSON.stringify(users));
-    }
-    
-    // O'quvchilar
-    if (!localStorage.getItem('students')) {
-        const testStudents = [
-            { id: 1, name: "Hasan", surname: "Husanov", group: "1", phone: "+998901111111", email: "hasan@example.com", notes: "Yaxshi o'quvchi", addedAt: new Date().toISOString() },
-            { id: 2, name: "Dilnoza", surname: "Karimova", group: "1", phone: "+998902222222", email: "dilnoza@example.com", notes: "Faol o'quvchi", addedAt: new Date().toISOString() },
-            { id: 3, name: "Javohir", surname: "Rustamov", group: "2", phone: "+998903333333", email: "javohir@example.com", notes: "Jamoaviy ishchi", addedAt: new Date().toISOString() },
-            { id: 4, name: "Malika", surname: "Tursunova", group: "2", phone: "+998904444444", email: "malika@example.com", notes: "Ijodiy fikrlaydi", addedAt: new Date().toISOString() },
-            { id: 5, name: "Shohruh", surname: "Ismoilov", group: "3", phone: "+998905555555", email: "shohruh@example.com", notes: "Tez o'rganadi", addedAt: new Date().toISOString() },
-            { id: 6, name: "Zarina", surname: "Xolmatova", group: "3", phone: "+998906666666", email: "zarina@example.com", notes: "Mas'uliyatli", addedAt: new Date().toISOString() },
-            { id: 7, name: "Bekzod", surname: "Yuldashev", group: "1", phone: "+998907777777", email: "bekzod@example.com", notes: "Matematikaga qiziqadi", addedAt: new Date().toISOString() },
-            { id: 8, name: "Feruza", surname: "Sobirova", group: "2", phone: "+998908888888", email: "feruza@example.com", notes: "Til o'rganishga moyil", addedAt: new Date().toISOString() },
-            { id: 9, name: "Sherzod", surname: "Nurmatov", group: "3", phone: "+998909999999", email: "sherzod@example.com", notes: "Sportchi", addedAt: new Date().toISOString() },
-            { id: 10, name: "Madina", surname: "Abdurahmonova", group: "1", phone: "+998910000000", email: "madina@example.com", notes: "Dizaynga qiziqadi", addedAt: new Date().toISOString() }
-        ];
-        localStorage.setItem('students', JSON.stringify(testStudents));
-    }
-    
-    // Baholash mezonlari
-    if (!localStorage.getItem('criteria')) {
-        const testCriteria = [
-            { id: 1, name: "Bilim darajasi", description: "O'quvchining bilim darajasi", weight: 25, min: 0, max: 25 },
-            { id: 2, name: "Faollik", description: "Darsdagi faollik darajasi", weight: 20, min: 0, max: 20 },
-            { id: 3, name: "Vazifalar", description: "Bajargan vazifalar sifat", weight: 20, min: 0, max: 20 },
-            { id: 4, name: "Jamoaviy ish", description: "Guruhda ishlash qobiliyati", weight: 15, min: 0, max: 15 },
-            { id: 5, name: "Imtihon", description: "Imtihon natijalari", weight: 20, min: 0, max: 20 }
-        ];
-        localStorage.setItem('criteria', JSON.stringify(testCriteria));
-    }
-    
-    // Reytinglar
-    if (!localStorage.getItem('ratings')) {
-        const testRatings = [
-            { id: 1, studentId: 1, teacherId: 1, date: "2023-10-15", scores: {1: 20, 2: 16, 3: 18, 4: 12, 5: 17}, total: 83, notes: "Yaxshi natija" },
-            { id: 2, studentId: 2, teacherId: 1, date: "2023-10-15", scores: {1: 22, 2: 18, 3: 19, 4: 14, 5: 18}, total: 91, notes: "A'lo natija" },
-            { id: 3, studentId: 3, teacherId: 1, date: "2023-10-16", scores: {1: 18, 2: 14, 3: 16, 4: 10, 5: 15}, total: 73, notes: "Qoniqarli" },
-            { id: 4, studentId: 4, teacherId: 2, date: "2023-10-16", scores: {1: 21, 2: 17, 3: 18, 4: 13, 5: 16}, total: 85, notes: "Yaxshi ishlagan" },
-            { id: 5, studentId: 5, teacherId: 2, date: "2023-10-17", scores: {1: 19, 2: 15, 3: 17, 4: 11, 5: 14}, total: 76, notes: "O'rtacha" }
-        ];
-        localStorage.setItem('ratings', JSON.stringify(testRatings));
-    }
-    
-    // Faolliklar
-    if (!localStorage.getItem('activities')) {
-        const testActivities = [
-            { id: 1, userId: 1, type: "rating_added", description: "Hasan Husanovni baholadi", date: "2023-10-15T10:30:00" },
-            { id: 2, userId: 1, type: "rating_added", description: "Dilnoza Karimovani baholadi", date: "2023-10-15T14:20:00" },
-            { id: 3, userId: 1, type: "student_added", description: "Yangi o'quvchi qo'shildi", date: "2023-10-16T09:15:00" },
-            { id: 4, userId: 2, type: "rating_added", description: "Javohir Rustamovni baholadi", date: "2023-10-16T11:45:00" },
-            { id: 5, userId: 2, type: "rating_added", description: "Malika Tursunovani baholadi", date: "2023-10-16T16:10:00" }
-        ];
-        localStorage.setItem('activities', JSON.stringify(testActivities));
-    }
-}
 
-// Foydalanuvchini autentifikatsiya qilish
-function authenticateUser(name, surname, code) {
-    const users = JSON.parse(localStorage.getItem('users')) || [];
-    return users.find(user => 
-        user.name.toLowerCase() === name.toLowerCase() && 
-        user.surname.toLowerCase() === surname.toLowerCase() && 
-        user.code === code
-    );
-}
-
-// Foydalanuvchini ro'yxatdan o'tkazish
-function registerUser(name, surname, phone, email, password, code) {
-    const users = JSON.parse(localStorage.getItem('users')) || [];
-    
-    // Elektron pochtani tekshirish
-    const emailExists = users.some(user => user.email === email);
-    if (emailExists) {
-        showNotification('Bu elektron pochta allaqachon ro\'yxatdan o\'tgan', 'error');
-        return null;
-    }
-    
-    // Kodni tekshirish
-    const codeExists = users.some(user => user.code === code);
-    if (codeExists) {
-        showNotification('Bu kod allaqachon band qilingan', 'error');
-        return null;
-    }
-    
-    // Yangi foydalanuvchi yaratish
-    const newUser = {
-        id: users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1,
-        name,
-        surname,
-        phone,
-        email,
-        password,
-        code,
-        registeredAt: new Date().toISOString()
-    };
-    
-    users.push(newUser);
-    localStorage.setItem('users', JSON.stringify(users));
-    
-    return newUser;
-}
-
-// Foydalanuvchini tizimga kiritish
-function loginUser(user, fromStorage = false) {
-    currentUser = user;
-    
-    // Foydalanuvchi ma'lumotlarini saqlash
-    localStorage.setItem('currentUser', JSON.stringify(user));
-    
-    // UI ni yangilash
-    userFullname.textContent = `${user.name} ${user.surname}`;
-    userAvatar.src = `https://ui-avatars.com/api/?name=${user.name}+${user.surname}&background=1abc9c&color=fff`;
-    welcomeText.textContent = `${user.name} ${user.surname}, tizimga xush kelibsiz!`;
-    
-    // Sahifalarni almashtirish
-    authPage.classList.remove('active-page');
-    mainPage.classList.add('active-page');
-    
-    // Dashboardni yangilash
-    updateDashboard();
-    
-    // O'quvchilar ro'yxatini yangilash
-    updateStudentsTable();
-    
-    // Reyting baholash formasini yangilash
-    updateRatingForm();
-    
-    // Sozlamalar formasini yangilash
-    updateSettingsForm();
-    
-    // Faollik qo'shish
-    if (!fromStorage) {
-        addActivity('user_login', `${user.name} ${user.surname} tizimga kirdi`);
-    }
-}
-
-// Foydalanuvchini chiqarish
-function logoutUser() {
-    if (currentUser) {
-        addActivity('user_logout', `${currentUser.name} ${currentUser.surname} tizimdan chiqdi`);
-    }
-    
-    // Ma'lumotlarni tozalash
-    currentUser = null;
-    localStorage.removeItem('currentUser');
-    
-    // Formani tozalash
-    loginForm.reset();
-    
-    // Sahifalarni almashtirish
-    authPage.classList.add('active-page');
-    mainPage.classList.remove('active-page');
-    
-    // Kirish tabini faollashtirish
-    loginTab.click();
-    
-    showNotification('Muvaffaqiyatli chiqdingiz!', 'success');
-}
-
-// Foydalanuvchi tizimga kirganmi tekshirish
-function isUserLoggedIn() {
-    return localStorage.getItem('currentUser') !== null;
-}
-
-// Joriy foydalanuvchini olish
-function getCurrentUserFromStorage() {
-    const userStr = localStorage.getItem('currentUser');
-    return userStr ? JSON.parse(userStr) : null;
-}
-
-// Sahifani ko'rsatish
-function showPage(pageId) {
-    pages.forEach(page => page.classList.remove('active'));
-    document.getElementById(pageId).classList.add('active');
-    
-    // Sahifaga o'tganda ma'lumotlarni yangilash
-    if (pageId === 'dashboard-page') {
-        updateDashboard();
-    } else if (pageId === 'students-page') {
-        updateStudentsTable();
-    } else if (pageId === 'rating-page') {
-        updateRatingForm();
-    } else if (pageId === 'results-page') {
-        updateResultsPage();
-    } else if (pageId === 'settings-page') {
-        updateSettingsForm();
-    }
-}
-
-// Dashboardni yangilash
-function updateDashboard() {
-    if (!currentUser) return;
-    
-    const students = JSON.parse(localStorage.getItem('students')) || [];
-    const ratings = JSON.parse(localStorage.getItem('ratings')) || [];
-    const activities = JSON.parse(localStorage.getItem('activities')) || [];
-    
-    // Statistikani hisoblash
-    const ratedStudentIds = [...new Set(ratings.map(r => r.studentId))];
-    const ratedStudents = ratedStudentIds.length;
-    const totalStudents = students.length;
-    const unratedStudents = totalStudents - ratedStudents;
-    
-    // O'rtacha reyting
-    let averageRating = 0;
-    if (ratings.length > 0) {
-        const total = ratings.reduce((sum, rating) => sum + rating.total, 0);
-        averageRating = (total / ratings.length).toFixed(1);
-    }
-    
-    // Statistik kartalarni yangilash
-    document.getElementById('total-students-card').textContent = totalStudents;
-    document.getElementById('rated-students-card').textContent = ratedStudents;
-    document.getElementById('unrated-students-card').textContent = unratedStudents;
-    document.getElementById('average-rating').textContent = averageRating;
-    
-    // Sidebar statistikasi
-    document.getElementById('total-students').textContent = totalStudents;
-    document.getElementById('rated-students').textContent = ratedStudents;
-    
-    // Faollik ro'yxati
-    const activityList = document.getElementById('activity-list');
-    activityList.innerHTML = '';
-    
-    const recentActivities = activities
-        .sort((a, b) => new Date(b.date) - new Date(a.date))
-        .slice(0, 5);
-    
-    recentActivities.forEach(activity => {
-        const activityItem = document.createElement('div');
-        activityItem.className = 'activity-item';
-        
-        let icon = 'fa-info-circle';
-        let color = 'var(--info-color)';
-        
-        if (activity.type.includes('rating')) {
-            icon = 'fa-star';
-            color = 'var(--accent-color)';
-        } else if (activity.type.includes('student')) {
-            icon = 'fa-user-plus';
-            color = 'var(--success-color)';
-        } else if (activity.type.includes('login')) {
-            icon = 'fa-sign-in-alt';
-            color = 'var(--primary-color)';
-        } else if (activity.type.includes('logout')) {
-            icon = 'fa-sign-out-alt';
-            color = 'var(--warning-color)';
-        }
-        
-        const date = new Date(activity.date);
-        const timeString = date.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
-        const dateString = date.toLocaleDateString('uz-UZ');
-        
-        activityItem.innerHTML = `
-            <i class="fas ${icon}" style="color: ${color};"></i>
-            <div class="activity-info">
-                <h4>${activity.description}</h4>
-                <p>${dateString} ${timeString}</p>
-            </div>
-        `;
-        
-        activityList.appendChild(activityItem);
-    });
-    
-    // Top o'quvchilar ro'yxati
-    const topStudentsList = document.getElementById('top-students-list');
-    topStudentsList.innerHTML = '';
-    
-    // O'quvchilar reytingini hisoblash
-    const studentRatings = {};
-    ratings.forEach(rating => {
-        if (!studentRatings[rating.studentId]) {
-            studentRatings[rating.studentId] = {
-                total: 0,
-                count: 0
-            };
-        }
-        studentRatings[rating.studentId].total += rating.total;
-        studentRatings[rating.studentId].count += 1;
-    });
-    
-    // O'rtacha reyting bo'yicha saralash
-    const topStudents = [];
-    for (const studentId in studentRatings) {
-        const student = students.find(s => s.id == studentId);
-        if (student) {
-            const avg = studentRatings[studentId].total / studentRatings[studentId].count;
-            topStudents.push({
-                ...student,
-                averageRating: avg
-            });
-        }
-    }
-    
-    topStudents.sort((a, b) => b.averageRating - a.averageRating);
-    
-    // Faqat eng yaxshi 5 tasini ko'rsatish
-    topStudents.slice(0, 5).forEach((student, index) => {
-        const topItem = document.createElement('div');
-        topItem.className = 'top-item';
-        
-        let medal = '';
-        let medalColor = '';
-        
-        if (index === 0) {
-            medal = '<i class="fas fa-trophy" style="color: #FFD700;"></i>';
-            medalColor = '#FFD700';
-        } else if (index === 1) {
-            medal = '<i class="fas fa-trophy" style="color: #C0C0C0;"></i>';
-            medalColor = '#C0C0C0';
-        } else if (index === 2) {
-            medal = '<i class="fas fa-trophy" style="color: #CD7F32;"></i>';
-            medalColor = '#CD7F32';
-        } else {
-            medal = `<span style="color: var(--gray-color); font-weight: bold;">${index + 1}</span>`;
-        }
-        
-        topItem.innerHTML = `
-            <div style="display: flex; align-items: center; gap: 10px;">
-                <div style="width: 30px; text-align: center;">${medal}</div>
-                <div class="top-info">
-                    <h4>${student.name} ${student.surname}</h4>
-                    <p>Guruh ${student.group}</p>
-                </div>
-            </div>
-            <div class="top-rating">${student.averageRating.toFixed(1)}</div>
-        `;
-        
-        topStudentsList.appendChild(topItem);
-    });
-}
-
-// O'quvchilar ro'yxatini yangilash
-function updateStudentsTable() {
-    if (!currentUser) return;
-    
-    const students = JSON.parse(localStorage.getItem('students')) || [];
-    const ratings = JSON.parse(localStorage.getItem('ratings')) || [];
-    
-    const tableBody = document.getElementById('students-table-body');
-    tableBody.innerHTML = '';
-    
-    if (students.length === 0) {
-        tableBody.innerHTML = `
-            <tr>
-                <td colspan="7" style="text-align: center; padding: 40px;">
-                    <i class="fas fa-user-graduate" style="font-size: 3rem; color: var(--gray-color); margin-bottom: 15px; display: block;"></i>
-                    <h3 style="color: var(--gray-color);">Hozircha o'quvchilar yo'q</h3>
-                    <p>Yangi o'quvchi qo'shish uchun "Yangi o'quvchi qo'shish" tugmasini bosing</p>
-                </td>
-            </tr>
-        `;
-        return;
-    }
-    
-    // O'quvchilar reytingini hisoblash
-    const studentRatings = {};
-    ratings.forEach(rating => {
-        if (!studentRatings[rating.studentId]) {
-            studentRatings[rating.studentId] = {
-                total: 0,
-                count: 0
-            };
-        }
-        studentRatings[rating.studentId].total += rating.total;
-        studentRatings[rating.studentId].count += 1;
-    });
-    
-    students.forEach((student, index) => {
-        const row = document.createElement('tr');
-        
-        // O'rtacha reyting
-        let averageRating = 0;
-        let ratingClass = 'rating-low';
-        
-        if (studentRatings[student.id]) {
-            averageRating = studentRatings[student.id].total / studentRatings[student.id].count;
-            
-            if (averageRating >= 80) {
-                ratingClass = 'rating-high';
-            } else if (averageRating >= 60) {
-                ratingClass = 'rating-medium';
+            .hero-text h1 {
+                font-size: 48px;
             }
-        }
-        
-        // Holat
-        const isRated = studentRatings[student.id] ? true : false;
-        const statusText = isRated ? 'Baholangan' : 'Baholanmagan';
-        const statusClass = isRated ? 'status-active' : 'status-inactive';
-        
-        row.innerHTML = `
-            <td>${index + 1}</td>
-            <td><strong>${student.name}</strong></td>
-            <td>${student.surname}</td>
-            <td>${student.group}</td>
-            <td>
-                <span class="rating-badge ${ratingClass}">
-                    ${averageRating > 0 ? averageRating.toFixed(1) : '0.0'}
-                </span>
-            </td>
-            <td>
-                <span class="status-badge ${statusClass}">${statusText}</span>
-            </td>
-            <td>
-                <div class="table-actions">
-                    <button class="table-btn rate" data-id="${student.id}" title="Baholash">
-                        <i class="fas fa-star"></i>
-                    </button>
-                    <button class="table-btn edit" data-id="${student.id}" title="Tahrirlash">
-                        <i class="fas fa-edit"></i>
-                    </button>
-                    <button class="table-btn delete" data-id="${student.id}" title="O'chirish">
-                        <i class="fas fa-trash"></i>
-                    </button>
-                </div>
-            </td>
-        `;
-        
-        tableBody.appendChild(row);
-    });
-    
-    // Amallar tugmalariga eshitishchi qo'shish
-    document.querySelectorAll('.table-btn.rate').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const studentId = this.getAttribute('data-id');
-            rateStudent(studentId);
-        });
-    });
-    
-    document.querySelectorAll('.table-btn.edit').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const studentId = this.getAttribute('data-id');
-            editStudent(studentId);
-        });
-    });
-    
-    document.querySelectorAll('.table-btn.delete').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const studentId = this.getAttribute('data-id');
-            deleteStudent(studentId);
-        });
-    });
-}
 
-// Reyting baholash formasini yangilash
-function updateRatingForm() {
-    if (!currentUser) return;
-    
-    const students = JSON.parse(localStorage.getItem('students')) || [];
-    const studentSelect = document.getElementById('student-select');
-    
-    // Select ni tozalash
-    studentSelect.innerHTML = '<option value="">O\'quvchini tanlang</option>';
-    
-    // Baholanmagan o'quvchilarni qo'shish
-    const ratings = JSON.parse(localStorage.getItem('ratings')) || [];
-    const ratedStudentIds = new Set(ratings.map(r => r.studentId));
-    
-    students.forEach(student => {
-        // Faqat baholanmagan o'quvchilarni ko'rsatish (ixtiyoriy)
-        // if (!ratedStudentIds.has(student.id)) {
-        const option = document.createElement('option');
-        option.value = student.id;
-        option.textContent = `${student.name} ${student.surname} (Guruh ${student.group})`;
-        studentSelect.appendChild(option);
-        // }
-    });
-    
-    // Baholash mezonlarini yuklash
-    loadCriteriaForm();
-    
-    // Sanani bugungi kun bilan to'ldirish
-    const today = new Date().toISOString().split('T')[0];
-    document.getElementById('rating-date').value = today;
-    
-    // Reytingni tozalash
-    resetRatingForm();
-}
-
-// Baholash mezonlarini yuklash
-function loadCriteriaForm() {
-    const criteria = JSON.parse(localStorage.getItem('criteria')) || [];
-    const container = document.getElementById('criteria-container');
-    
-    container.innerHTML = '';
-    
-    criteria.forEach(criterion => {
-        const criterionElement = document.createElement('div');
-        criterionElement.className = 'criteria-item';
-        criterionElement.innerHTML = `
-            <div class="criteria-header">
-                <div class="criteria-name">
-                    <h4>${criterion.name}</h4>
-                    <p>${criterion.description}</p>
-                </div>
-                <div class="criteria-weight">
-                    ${criterion.weight} ball
-                </div>
-            </div>
-            <div class="rating-slider-container">
-                <input type="range" class="rating-slider" id="criterion-${criterion.id}" 
-                       min="0" max="${criterion.weight}" value="0" step="1">
-            </div>
-            <div class="rating-value-display">
-                <span class="rating-value" id="criterion-value-${criterion.id}">0</span>
-                <span class="rating-max">/${criterion.weight}</span>
-            </div>
-        `;
-        
-        container.appendChild(criterionElement);
-        
-        // Sliderga eshitishchi qo'shish
-        const slider = document.getElementById(`criterion-${criterion.id}`);
-        slider.addEventListener('input', function() {
-            document.getElementById(`criterion-value-${criterion.id}`).textContent = this.value;
-            updateRatingSummary();
-        });
-    });
-}
-
-// Reyting xulosasini yangilash
-function updateRatingSummary() {
-    const criteria = JSON.parse(localStorage.getItem('criteria')) || [];
-    let total = 0;
-    
-    criteria.forEach(criterion => {
-        const slider = document.getElementById(`criterion-${criterion.id}`);
-        if (slider) {
-            total += parseInt(slider.value);
-        }
-    });
-    
-    const maxTotal = criteria.reduce((sum, c) => sum + c.weight, 0);
-    const percentage = (total / maxTotal) * 100;
-    
-    // Qiymatlarni yangilash
-    document.getElementById('total-rating-value').textContent = total;
-    document.getElementById('rating-progress-fill').style.width = `${percentage}%`;
-}
-
-// Reyting formasini tozalash
-function resetRatingForm() {
-    const criteria = JSON.parse(localStorage.getItem('criteria')) || [];
-    
-    criteria.forEach(criterion => {
-        const slider = document.getElementById(`criterion-${criterion.id}`);
-        if (slider) {
-            slider.value = 0;
-            document.getElementById(`criterion-value-${criterion.id}`).textContent = '0';
-        }
-    });
-    
-    updateRatingSummary();
-}
-
-// O'quvchini baholash
-function rateStudent(studentId) {
-    if (!currentUser) return;
-    
-    // Reyting sahifasiga o'tish
-    document.querySelector('[data-page="rating"]').click();
-    
-    // O'quvchini tanlash
-    const studentSelect = document.getElementById('student-select');
-    studentSelect.value = studentId;
-    
-    // Baholash formasini tozalash
-    resetRatingForm();
-}
-
-// Reytingni saqlash
-function saveRating() {
-    if (!currentUser) return;
-    
-    const studentId = document.getElementById('student-select').value;
-    const date = document.getElementById('rating-date').value;
-    
-    if (!studentId) {
-        showNotification('Iltimos, o\'quvchini tanlang!', 'error');
-        return;
-    }
-    
-    if (!date) {
-        showNotification('Iltimos, sanani tanlang!', 'error');
-        return;
-    }
-    
-    // Baholash mezonlarini olish
-    const criteria = JSON.parse(localStorage.getItem('criteria')) || [];
-    const scores = {};
-    let total = 0;
-    
-    criteria.forEach(criterion => {
-        const slider = document.getElementById(`criterion-${criterion.id}`);
-        const value = slider ? parseInt(slider.value) : 0;
-        scores[criterion.id] = value;
-        total += value;
-    });
-    
-    // Reytingni yaratish
-    const ratings = JSON.parse(localStorage.getItem('ratings')) || [];
-    const newRating = {
-        id: ratings.length > 0 ? Math.max(...ratings.map(r => r.id)) + 1 : 1,
-        studentId: parseInt(studentId),
-        teacherId: currentUser.id,
-        date: date,
-        scores: scores,
-        total: total,
-        notes: document.getElementById('rating-notes')?.value || ''
-    };
-    
-    ratings.push(newRating);
-    localStorage.setItem('ratings', JSON.stringify(ratings));
-    
-    // O'quvchini olish
-    const students = JSON.parse(localStorage.getItem('students')) || [];
-    const student = students.find(s => s.id == studentId);
-    
-    // Faollik qo'shish
-    addActivity('rating_added', `${student?.name || 'O\'quvchi'} ${student?.surname || ''}ni baholadi (${total} ball)`);
-    
-    // Dashboardni yangilash
-    updateDashboard();
-    
-    // Reyting formasini tozalash
-    resetRatingForm();
-    
-    showNotification('Reyting muvaffaqiyatli saqlandi!', 'success');
-}
-
-// O'quvchi qo'shish
-function addStudent() {
-    if (!currentUser) return;
-    
-    const name = document.getElementById('student-name').value.trim();
-    const surname = document.getElementById('student-surname').value.trim();
-    const group = document.getElementById('student-group').value;
-    const phone = document.getElementById('student-phone').value.trim();
-    const email = document.getElementById('student-email').value.trim();
-    const notes = document.getElementById('student-notes').value.trim();
-    
-    if (!name || !surname || !group) {
-        showNotification('Iltimos, majburiy maydonlarni to\'ldiring!', 'error');
-        return;
-    }
-    
-    const students = JSON.parse(localStorage.getItem('students')) || [];
-    
-    // Yangi o'quvchi yaratish
-    const newStudent = {
-        id: students.length > 0 ? Math.max(...students.map(s => s.id)) + 1 : 1,
-        name,
-        surname,
-        group,
-        phone,
-        email,
-        notes,
-        addedAt: new Date().toISOString()
-    };
-    
-    students.push(newStudent);
-    localStorage.setItem('students', JSON.stringify(students));
-    
-    // Faollik qo'shish
-    addActivity('student_added', `${name} ${surname} ismli yangi o'quvchi qo'shildi`);
-    
-    // Modalni yopish
-    closeModal('add-student-modal');
-    
-    // Formani tozalash
-    document.getElementById('add-student-form').reset();
-    
-    // O'quvchilar ro'yxatini yangilash
-    updateStudentsTable();
-    
-    // Dashboardni yangilash
-    updateDashboard();
-    
-    showNotification('O\'quvchi muvaffaqiyatli qo\'shildi!', 'success');
-}
-
-// O'quvchini tahrirlash
-function editStudent(studentId) {
-    // Tahrirlash funktsiyasi (soddalashtirilgan)
-    showNotification('Tahrirlash funktsiyasi ishlab chiqilmoqda', 'info');
-}
-
-// O'quvchini o'chirish
-function deleteStudent(studentId) {
-    if (!confirm('Haqiqatan ham bu o\'quvchini o\'chirmoqchimisiz?')) {
-        return;
-    }
-    
-    const students = JSON.parse(localStorage.getItem('students')) || [];
-    const student = students.find(s => s.id == studentId);
-    
-    // O'quvchini o'chirish
-    const updatedStudents = students.filter(s => s.id != studentId);
-    localStorage.setItem('students', JSON.stringify(updatedStudents));
-    
-    // Bog'liq reytinglarni o'chirish
-    const ratings = JSON.parse(localStorage.getItem('ratings')) || [];
-    const updatedRatings = ratings.filter(r => r.studentId != studentId);
-    localStorage.setItem('ratings', JSON.stringify(updatedRatings));
-    
-    // Faollik qo'shish
-    addActivity('student_deleted', `${student?.name || ''} ${student?.surname || ''} ismli o'quvchi o'chirildi`);
-    
-    // O'quvchilar ro'yxatini yangilash
-    updateStudentsTable();
-    
-    // Dashboardni yangilash
-    updateDashboard();
-    
-    showNotification('O\'quvchi muvaffaqiyatli o\'chirildi!', 'success');
-}
-
-// Faollik qo'shish
-function addActivity(type, description) {
-    const activities = JSON.parse(localStorage.getItem('activities')) || [];
-    
-    const newActivity = {
-        id: activities.length > 0 ? Math.max(...activities.map(a => a.id)) + 1 : 1,
-        userId: currentUser ? currentUser.id : 0,
-        type: type,
-        description: description,
-        date: new Date().toISOString()
-    };
-    
-    activities.push(newActivity);
-    localStorage.setItem('activities', JSON.stringify(activities));
-}
-
-// Natijalar sahifasini yangilash
-function updateResultsPage() {
-    if (!currentUser) return;
-    
-    // Chartlarni yaratish
-    createCharts();
-    
-    // Batafsil natijalarni yangilash
-    updateDetailedResults();
-}
-
-// Chartlarni yaratish
-function createCharts() {
-    const ratings = JSON.parse(localStorage.getItem('ratings')) || [];
-    const students = JSON.parse(localStorage.getItem('students')) || [];
-    const criteria = JSON.parse(localStorage.getItem('criteria')) || [];
-    
-    // Reytinglar charti
-    const ratingsCtx = document.getElementById('ratings-chart')?.getContext('2d');
-    if (ratingsCtx) {
-        // O'quvchilar reytinglarini guruhlash
-        const studentRatings = {};
-        ratings.forEach(rating => {
-            if (!studentRatings[rating.studentId]) {
-                studentRatings[rating.studentId] = [];
+            .section-title h2 {
+                font-size: 36px;
             }
-            studentRatings[rating.studentId].push(rating.total);
-        });
-        
-        // O'rtacha reytinglarni hisoblash
-        const chartData = [];
-        for (const studentId in studentRatings) {
-            const student = students.find(s => s.id == studentId);
-            if (student) {
-                const avg = studentRatings[studentId].reduce((a, b) => a + b, 0) / studentRatings[studentId].length;
-                chartData.push({
-                    student: `${student.name} ${student.surname.substring(0, 1)}.`,
-                    rating: avg
-                });
+
+            .nav-links {
+                display: none;
             }
-        }
-        
-        // Faqat 10 ta eng yuqori reytingli o'quvchini ko'rsatish
-        chartData.sort((a, b) => b.rating - a.rating);
-        const top10 = chartData.slice(0, 10);
-        
-        // Chartni yaratish
-        new Chart(ratingsCtx, {
-            type: 'bar',
-            data: {
-                labels: top10.map(item => item.student),
-                datasets: [{
-                    label: 'O\'rtacha reyting',
-                    data: top10.map(item => item.rating),
-                    backgroundColor: 'rgba(52, 152, 219, 0.7)',
-                    borderColor: 'rgba(52, 152, 219, 1)',
-                    borderWidth: 1
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        max: 100,
-                        title: {
-                            display: true,
-                            text: 'Reyting'
-                        }
-                    },
-                    x: {
-                        title: {
-                            display: true,
-                            text: 'O\'quvchilar'
-                        }
-                    }
-                }
+
+            .mobile-menu-btn {
+                display: block;
             }
-        });
-    }
-    
-    // Mezonlar charti
-    const criteriaCtx = document.getElementById('criteria-chart')?.getContext('2d');
-    if (criteriaCtx) {
-        // Har bir mezon bo'yicha o'rtacha baholarni hisoblash
-        const criteriaAverages = {};
-        
-        criteria.forEach(criterion => {
-            criteriaAverages[criterion.id] = {
-                name: criterion.name,
-                total: 0,
-                count: 0
-            };
-        });
-        
-        ratings.forEach(rating => {
-            for (const criterionId in rating.scores) {
-                if (criteriaAverages[criterionId]) {
-                    criteriaAverages[criterionId].total += rating.scores[criterionId];
-                    criteriaAverages[criterionId].count++;
-                }
-            }
-        });
-        
-        // O'rtacha qiymatlarni hisoblash
-        const labels = [];
-        const data = [];
-        const backgroundColors = [
-            'rgba(52, 152, 219, 0.7)',
-            'rgba(46, 204, 113, 0.7)',
-            'rgba(155, 89, 182, 0.7)',
-            'rgba(241, 196, 15, 0.7)',
-            'rgba(230, 126, 34, 0.7)'
-        ];
-        
-        criteria.forEach((criterion, index) => {
-            const avg = criteriaAverages[criterion.id].count > 0 
-                ? criteriaAverages[criterion.id].total / criteriaAverages[criterion.id].count 
-                : 0;
-            
-            labels.push(criterion.name);
-            data.push(avg);
-        });
-        
-        // Chartni yaratish
-        new Chart(criteriaCtx, {
-            type: 'radar',
-            data: {
-                labels: labels,
-                datasets: [{
-                    label: 'O\'rtacha baho',
-                    data: data,
-                    backgroundColor: 'rgba(52, 152, 219, 0.2)',
-                    borderColor: 'rgba(52, 152, 219, 1)',
-                    pointBackgroundColor: 'rgba(52, 152, 219, 1)',
-                    pointBorderColor: '#fff',
-                    pointHoverBackgroundColor: '#fff',
-                    pointHoverBorderColor: 'rgba(52, 152, 219, 1)'
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    r: {
-                        beginAtZero: true,
-                        max: 25
-                    }
-                }
-            }
-        });
-    }
-}
 
-// Batafsil natijalarni yangilash
-function updateDetailedResults() {
-    const ratings = JSON.parse(localStorage.getItem('ratings')) || [];
-    const students = JSON.parse(localStorage.getItem('students')) || [];
-    const criteria = JSON.parse(localStorage.getItem('criteria')) || [];
-    
-    const tableBody = document.getElementById('detailed-results-body');
-    tableBody.innerHTML = '';
-    
-    if (ratings.length === 0) {
-        tableBody.innerHTML = `
-            <tr>
-                <td colspan="7" style="text-align: center; padding: 40px;">
-                    <i class="fas fa-chart-line" style="font-size: 3rem; color: var(--gray-color); margin-bottom: 15px; display: block;"></i>
-                    <h3 style="color: var(--gray-color);">Hozircha baholash ma'lumotlari yo'q</h3>
-                    <p>Natijalarni ko'rish uchun avval o'quvchilarni baholang</p>
-                </td>
-            </tr>
-        `;
-        return;
-    }
-    
-    // Har bir o'quvchi uchun oxirgi baholashni olish
-    const latestRatings = {};
-    ratings.forEach(rating => {
-        if (!latestRatings[rating.studentId] || new Date(rating.date) > new Date(latestRatings[rating.studentId].date)) {
-            latestRatings[rating.studentId] = rating;
-        }
-    });
-    
-    // Jadvalni to'ldirish
-    Object.values(latestRatings).forEach(rating => {
-        const student = students.find(s => s.id == rating.studentId);
-        if (!student) return;
-        
-        const row = document.createElement('tr');
-        
-        // Mezonlar bo'yicha ballar
-        const criterion1 = rating.scores[1] || 0;
-        const criterion2 = rating.scores[2] || 0;
-        const criterion3 = rating.scores[3] || 0;
-        const criterion4 = rating.scores[4] || 0;
-        const criterion5 = rating.scores[5] || 0;
-        
-        row.innerHTML = `
-            <td><strong>${student.name} ${student.surname}</strong></td>
-            <td>${criterion1}</td>
-            <td>${criterion2}</td>
-            <td>${criterion3}</td>
-            <td>${criterion4}</td>
-            <td>${criterion5}</td>
-            <td><strong>${rating.total}</strong></td>
-        `;
-        
-        tableBody.appendChild(row);
-    });
-}
-
-// Sozlamalar formasini yangilash
-function updateSettingsForm() {
-    if (!currentUser) return;
-    
-    // Profil ma'lumotlarini to'ldirish
-    document.getElementById('settings-name').value = currentUser.name || '';
-    document.getElementById('settings-surname').value = currentUser.surname || '';
-    document.getElementById('settings-email').value = currentUser.email || '';
-    document.getElementById('settings-phone').value = currentUser.phone || '';
-    document.getElementById('settings-code').value = currentUser.code || '';
-    
-    // Baholash mezonlarini yuklash
-    loadCriteriaSettings();
-    
-    // Tizim sozlamalarini yuklash
-    loadSystemSettings();
-}
-
-// Baholash mezonlari sozlamalarini yuklash
-function loadCriteriaSettings() {
-    const criteria = JSON.parse(localStorage.getItem('criteria')) || [];
-    const container = document.getElementById('criteria-settings');
-    
-    container.innerHTML = '';
-    
-    criteria.forEach(criterion => {
-        const item = document.createElement('div');
-        item.className = 'criteria-setting-item';
-        item.innerHTML = `
-            <div class="criteria-setting-info">
-                <h4>${criterion.name}</h4>
-                <p>${criterion.description}</p>
-            </div>
-            <input type="number" class="criteria-weight-input" 
-                   data-id="${criterion.id}" value="${criterion.weight}" 
-                   min="1" max="100">
-        `;
-        
-        container.appendChild(item);
-    });
-}
-
-// Tizim sozlamalarini yuklash
-function loadSystemSettings() {
-    const settings = JSON.parse(localStorage.getItem('systemSettings')) || {
-        autoSave: true,
-        notifications: true,
-        language: 'uz'
-    };
-    
-    document.getElementById('auto-save').checked = settings.autoSave || true;
-    document.getElementById('notifications').checked = settings.notifications || true;
-    document.getElementById('language-select').value = settings.language || 'uz';
-}
-
-// Profil ma'lumotlarini saqlash
-function saveProfile() {
-    if (!currentUser) return;
-    
-    const name = document.getElementById('settings-name').value.trim();
-    const surname = document.getElementById('settings-surname').value.trim();
-    const email = document.getElementById('settings-email').value.trim();
-    const phone = document.getElementById('settings-phone').value.trim();
-    const code = document.getElementById('settings-code').value.trim();
-    
-    if (!name || !surname || !code) {
-        showNotification('Iltimos, majburiy maydonlarni to\'ldiring!', 'error');
-        return;
-    }
-    
-    // Foydalanuvchilarni yangilash
-    const users = JSON.parse(localStorage.getItem('users')) || [];
-    const userIndex = users.findIndex(u => u.id === currentUser.id);
-    
-    if (userIndex !== -1) {
-        // Elektron pochtani tekshirish
-        if (email !== currentUser.email) {
-            const emailExists = users.some(u => u.email === email && u.id !== currentUser.id);
-            if (emailExists) {
-                showNotification('Bu elektron pochta allaqachon band qilingan', 'error');
-                return;
-            }
-        }
-        
-        // Kodni tekshirish
-        if (code !== currentUser.code) {
-            const codeExists = users.some(u => u.code === code && u.id !== currentUser.id);
-            if (codeExists) {
-                showNotification('Bu kod allaqachon band qilingan', 'error');
-                return;
-            }
-        }
-        
-        // Foydalanuvchini yangilash
-        users[userIndex] = {
-            ...users[userIndex],
-            name,
-            surname,
-            email,
-            phone,
-            code
-        };
-        
-        localStorage.setItem('users', JSON.stringify(users));
-        
-        // Joriy foydalanuvchini yangilash
-        currentUser = users[userIndex];
-        localStorage.setItem('currentUser', JSON.stringify(currentUser));
-        
-        // UI ni yangilash
-        userFullname.textContent = `${name} ${surname}`;
-        userAvatar.src = `https://ui-avatars.com/api/?name=${name}+${surname}&background=1abc9c&color=fff`;
-        welcomeText.textContent = `${name} ${surname}, tizimga xush kelibsiz!`;
-        
-        // Faollik qo'shish
-        addActivity('profile_updated', 'Profil ma\'lumotlarini yangiladi');
-        
-        showNotification('Profil ma\'lumotlari muvaffaqiyatli yangilandi!', 'success');
-    }
-}
-
-// Baholash mezonlarini saqlash
-function saveCriteria() {
-    const criteria = JSON.parse(localStorage.getItem('criteria')) || [];
-    const updatedCriteria = [...criteria];
-    
-    let hasChanges = false;
-    
-    // Har bir mezonni yangilash
-    document.querySelectorAll('.criteria-weight-input').forEach(input => {
-        const id = parseInt(input.getAttribute('data-id'));
-        const newWeight = parseInt(input.value);
-        
-        const criterionIndex = updatedCriteria.findIndex(c => c.id === id);
-        if (criterionIndex !== -1 && updatedCriteria[criterionIndex].weight !== newWeight) {
-            updatedCriteria[criterionIndex].weight = newWeight;
-            updatedCriteria[criterionIndex].max = newWeight;
-            hasChanges = true;
-        }
-    });
-    
-    if (hasChanges) {
-        localStorage.setItem('criteria', JSON.stringify(updatedCriteria));
-        
-        // Faollik qo'shish
-        addActivity('criteria_updated', 'Baholash mezonlarini yangiladi');
-        
-        // Reyting formasini yangilash
-        updateRatingForm();
-        
-        showNotification('Baholash mezonlari muvaffaqiyatli yangilandi!', 'success');
-    } else {
-        showNotification('Hech qanday o\'zgarishlar kiritilmadi', 'info');
-    }
-}
-
-// Sozlamalar tabini ko'rsatish
-function showSettingsTab(tabId) {
-    // Tablarni yangilash
-    document.querySelectorAll('.settings-tab').forEach(tab => {
-        tab.classList.remove('active');
-    });
-    
-    document.querySelector(`.settings-tab[data-tab="${tabId}"]`).classList.add('active');
-    
-    // Kontentni yangilash
-    document.querySelectorAll('.settings-tab-content').forEach(content => {
-        content.classList.remove('active');
-    });
-    
-    document.getElementById(`${tabId}-tab`).classList.add('active');
-}
-
-// Hisobot yaratish
-function generateReport() {
-    const ratings = JSON.parse(localStorage.getItem('ratings')) || [];
-    const students = JSON.parse(localStorage.getItem('students')) || [];
-    
-    if (ratings.length === 0) {
-        showNotification('Hisobot yaratish uchun baholash ma\'lumotlari yo\'q', 'error');
-        return;
-    }
-    
-    // Soddalashtirilgan hisobot yaratish
-    const reportData = [];
-    
-    // Har bir o'quvchi uchun oxirgi baholashni olish
-    const latestRatings = {};
-    ratings.forEach(rating => {
-        if (!latestRatings[rating.studentId] || new Date(rating.date) > new Date(latestRatings[rating.studentId].date)) {
-            latestRatings[rating.studentId] = rating;
-        }
-    });
-    
-    // Hisobot ma'lumotlarini tayyorlash
-    Object.values(latestRatings).forEach(rating => {
-        const student = students.find(s => s.id == rating.studentId);
-        if (student) {
-            reportData.push({
-                'O\'quvchi': `${student.name} ${student.surname}`,
-                'Guruh': student.group,
-                'Umumiy reyting': rating.total,
-                'Sana': rating.date
-            });
-        }
-    });
-    
-    // CSV formatida yuklab olish
-    let csv = 'O\'quvchi,Guruh,Umumiy reyting,Sana\n';
-    reportData.forEach(row => {
-        csv += `"${row['O\'quvchi']}","${row['Guruh']}",${row['Umumiy reyting']},"${row['Sana']}"\n`;
-    });
-    
-    const blob = new Blob([csv], { type: 'text/csv' });
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `reyting-hisobot-${new Date().toISOString().split('T')[0]}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    window.URL.revokeObjectURL(url);
-    
-    showNotification('Hisobot muvaffaqiyatli yuklab olindi!', 'success');
-}
-
-// Barcha ma'lumotlarni tozalash
-function resetAllData() {
-    if (!confirm('Bu amal barcha o\'quvchilar, reytinglar va faollik ma\'lumotlarini o\'chiradi. Davom etishni xohlaysizmi?')) {
-        return;
-    }
-    
-    // Ma'lumotlarni tozalash
-    localStorage.removeItem('students');
-    localStorage.removeItem('ratings');
-    localStorage.removeItem('activities');
-    
-    // Test ma'lumotlarini qayta yuklash
-    initializeTestData();
-    
-    // Faollik qo'shish
-    addActivity('data_reset', 'Barcha ma\'lumotlarni qayta tikladı');
-    
-    // UI ni yangilash
-    updateDashboard();
-    updateStudentsTable();
-    updateRatingForm();
-    
-    showNotification('Barcha ma\'lumotlar muvaffaqiyatli qayta tiklandi!', 'success');
-}
-
-// Modal oynalarni sozlash
-function setupModals() {
-    // Modalni ochish
-    window.showModal = function(modalId) {
-        const modal = document.getElementById(modalId);
-        if (modal) {
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-    };
-    
-    // Modalni yopish
-    window.closeModal = function(modalId) {
-        const modal = document.getElementById(modalId);
-        if (modal) {
-            modal.classList.remove('active');
-            document.body.style.overflow = 'auto';
-        }
-    };
-    
-    // Modal yopish tugmalari
-    document.querySelectorAll('.modal-close').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const modal = this.closest('.modal');
-            if (modal) {
-                modal.classList.remove('active');
-                document.body.style.overflow = 'auto';
-            }
-        });
-    });
-    
-    // Modal tashqarisini bosganda yopish
-    document.querySelectorAll('.modal').forEach(modal => {
-        modal.addEventListener('click', function(e) {
-            if (e.target === this) {
-                this.classList.remove('active');
-                document.body.style.overflow = 'auto';
-            }
-        });
-    });
-}
-
-// Bildirishnomalar
-function showNotification(message, type = 'info') {
-    // Mavjud bildirishnomani o'chirish
-    const existingNotification = document.querySelector('.notification');
-    if (existingNotification) {
-        existingNotification.remove();
-    }
-    
-    // Yangi bildirishnoma yaratish
-    const notification = document.createElement('div');
-    notification.className = `notification notification-${type}`;
-    
-    let icon = 'fa-info-circle';
-    let backgroundColor = 'var(--info-color)';
-    
-    if (type === 'success') {
-        icon = 'fa-check-circle';
-        backgroundColor = 'var(--success-color)';
-    } else if (type === 'error') {
-        icon = 'fa-exclamation-circle';
-        backgroundColor = 'var(--danger-color)';
-    } else if (type === 'warning') {
-        icon = 'fa-exclamation-triangle';
-        backgroundColor = 'var(--warning-color)';
-    }
-    
-    notification.innerHTML = `
-        <div class="notification-content">
-            <i class="fas ${icon}"></i>
-            <span>${message}</span>
-        </div>
-        <button class="notification-close">
-            <i class="fas fa-times"></i>
-        </button>
-    `;
-    
-    document.body.appendChild(notification);
-    
-    // CSS qo'shish (agar mavjud bo'lmasa)
-    if (!document.querySelector('#notification-styles')) {
-        const style = document.createElement('style');
-        style.id = 'notification-styles';
-        style.textContent = `
-            .notification {
+            .mobile-menu {
+                display: none;
                 position: fixed;
-                top: 20px;
-                right: 20px;
-                background-color: white;
-                color: var(--dark-color);
-                padding: 15px 20px;
-                border-radius: var(--radius);
-                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: var(--dark);
+                padding: 20px;
+                z-index: 1000;
+            }
+
+            .mobile-menu.active {
+                display: block;
+            }
+
+            .mobile-links {
                 display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 15px;
-                z-index: 3000;
-                max-width: 400px;
-                animation: slideInRight 0.3s, fadeOut 0.5s 4.5s forwards;
-                border-left: 4px solid var(--info-color);
+                flex-direction: column;
+                gap: 20px;
             }
-            
-            .notification-success {
-                border-left-color: var(--success-color);
+
+            .mobile-links a {
+                color: var(--light);
+                text-decoration: none;
+                font-size: 18px;
+                padding: 10px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             }
-            
-            .notification-error {
-                border-left-color: var(--danger-color);
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 36px;
             }
-            
-            .notification-warning {
-                border-left-color: var(--warning-color);
+
+            .stats {
+                grid-template-columns: 1fr;
             }
-            
-            .notification-content {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                flex: 1;
-            }
-            
-            .notification-content i {
-                font-size: 1.2rem;
-            }
-            
-            .notification-close {
-                background: none;
-                border: none;
-                color: var(--gray-color);
-                cursor: pointer;
-                font-size: 1rem;
-                padding: 5px;
-                display: flex;
-                align-items: center;
+
+            .btn {
+                width: 100%;
                 justify-content: center;
             }
-            
-            @keyframes slideInRight {
-                from {
-                    transform: translateX(100%);
-                    opacity: 0;
-                }
-                to {
-                    transform: translateX(0);
-                    opacity: 1;
-                }
+
+            .hero-buttons {
+                flex-direction: column;
             }
-            
-            @keyframes fadeOut {
-                from {
-                    opacity: 1;
-                }
-                to {
-                    opacity: 0;
-                }
+
+            .footer-content {
+                flex-direction: column;
             }
-        `;
-        document.head.appendChild(style);
-    }
-    
-    // Bildirishnomani yopish
-    notification.querySelector('.notification-close').addEventListener('click', function() {
-        notification.remove();
-    });
-    
-    // Avtomatik yopish
-    setTimeout(() => {
-        if (notification.parentNode) {
-            notification.remove();
         }
-    }, 5000);
-}
 
-// Ma'lumotlarni yuklash
-function loadStudents() {
-    students = JSON.parse(localStorage.getItem('students')) || [];
-}
+  
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
 
-function loadCriteria() {
-    criteria = JSON.parse(localStorage.getItem('criteria')) || [];
-}
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
 
+     
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+</style>
+<body>
+  
+    <div id="particles-js"></div>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>xayitboyevjavlon</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+
+ 
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text fade-in">
+                    <h1>Javlon Xayitboyev</h1>
+                    <h2>Frontend Developer</h2>
+                    <p>15 yoshli yosh dasturchi. Zamonaviy veb-ilovalar, interaktiv interfeyslar va innovatsion yechimlar yaratishga qiziqaman. Har bir loyihamda yangi texnologiyalar va eng yaxshi amaliyotlarni qo'llashga intilaman.</p>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">
+                            <i class="fas fa-eye"></i> My Projects
+                        </a>
+                        <a href="#contact" class="btn btn-secondary">
+                            <i class="fas fa-paper-plane"></i> Contact Me
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image fade-in">
+                    <div class="code-window floating">
+                        <div class="window-header">
+                            <div class="window-dot dot-red"></div>
+                            <div class="window-dot dot-yellow"></div>
+                            <div class="window-dot dot-green"></div>
+                        </div>
+                        <div class="code-content">
+                            <div class="code-line">
+                                <span class="line-number">1</span>
+                                <span class="tag">&lt;div</span>
+                                <span class="attr"> class</span>=<span class="value">"developer"</span><span class="tag">&gt;</span>
+                            </div>
+                            <div class="code-line">
+                                <span class="line-number">2</span>
+                                <span class="text">&nbsp;&nbsp;&lt;h1&gt;Hello World!&lt;/h1&gt;</span>
+                            </div>
+                            <div class="code-line">
+                                <span class="line-number">3</span>
+                                <span class="text">&nbsp;&nbsp;&lt;p&gt;I'm a passionate Frontend Developer&lt;/p&gt;</span>
+                                
+                            </div>
+                            <div class="code-line">
+                                <span class="line-number">4</span>
+                                <span class="tag">&lt;/div&gt;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>About Me</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-image fade-in">
+                    <div class="profile-img-placeholder" style="background: var(--gradient); width: 400px; height: 400px; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">
+                        <i class="fas fa-user-ninja" style="font-size: 100px;"></i>
+                    </div>
+                </div>
+                <div class="about-text fade-in">
+                    <p>Salom! Men Javlon Xayitboyev, 15 yoshdaman va Frontend Web Development sohasida o'z faoliyatimni boshlagan yosh dasturchiman. Dasturlash sirlarini 13 yoshimdan o'rgana boshladim va hozirda zamonaviy veb-texnologiyalar ustida ishlayman.</p>
+                    <p>Mening asosiy maqsadim - foydalanuvchilar uchun qulay, tez va chiroyli interfeyslar yaratish. Har bir loyihamda yangi narsalarni o'rganishga va o'z bilimlarimni boyitishga harakat qilaman.</p>
+                    <div class="tech-stack">
+                        <div class="tech-item">HTML5</div>
+                        <div class="tech-item">CSS3</div>
+                        <div class="tech-item">JavaScript</div>
+                        <div class="tech-item">React</div>
+                        <div class="tech-item">Git</div>
+                        <div class="tech-item">Bootstrap</div>
+                        <div class="tech-item">Tailwind</div>
+                        <div class="tech-item">Git</div>
+                    </div>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-number">15+</div>
+                            <div class="stat-label">Projects</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">2+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Passion</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section class="section" id="skills">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>My Skills</h2>
+            </div>
+            <div class="skills-content">
+                <div class="skill-category fade-in">
+                    <h3><i class="fas fa-code"></i> Frontend Development</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">HTML5 & CSS3</span>
+                            <span class="skill-percentage">95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">JavaScript</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">React.js</span>
+                            <span class="skill-percentage">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">git</span>
+                            <span class="skill-percentage">70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress: 70%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category fade-in">
+                    <h3><i class="fas fa-paint-brush"></i> UI/UX Design</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Figma</span>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Adobe XD</span>
+                            <span class="skill-percentage">75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress: 75%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Responsive Design</span>
+                            <span class="skill-percentage">95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Mobile First</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category fade-in">
+                    <h3><i class="fas fa-tools"></i> Tools & Technologies</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Git & GitHub</span>
+                            <span class="skill-percentage">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">VS Code</span>
+                            <span class="skill-percentage">95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Webpack</span>
+                            <span class="skill-percentage">70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress: 70%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">API Integration</span>
+                            <span class="skill-percentage">75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+   <section class="section" id="projects">
+    <div class="container">
+        <div class="section-title fade-in">
+            <h2>My Projects</h2>
+        </div>
+
+        <div class="projects-grid">
+
+            <!-- 1 -->
+            <div class="project-card fade-in">
+                <div class="project-image">
+                    <div style="background: linear-gradient(135deg,#667eea,#764ba2); height:100%; display:flex; align-items:center; justify-content:center; font-size:40px;">
+                        <i class="fas fa-code"></i>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Loyha 1</h3>
+                    <p class="project-desc">Kutbxona web-sayt kitoblar bor.</p>
+                    <div class="project-links">
+             <a href="https://spontaneous-phoenix-4fe691.netlify.app/" 
+                  target="_blank" 
+                 class="project-link">
+          <i class="fas fa-external-link-alt"></i> Saytga o'tish
+      </a>
+         </div>
+                </div>
+  
+            </div>
+          
+
+            <!-- 2 -->
+            <div class="project-card fade-in">
+                <div class="project-image">
+                    <div style="background: linear-gradient(135deg,#f093fb,#f5576c); height:100%; display:flex; align-items:center; justify-content:center; font-size:40px;">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Loyha 2</h3>
+                    <p class="project-desc">Makatab oshxonasi.</p>
+                    <div class="project-links">
+    <a href="https://ubiquitous-peony-5347de.netlify.app/" 
+       target="_blank" 
+       class="project-link">
+        <i class="fas fa-external-link-alt"></i> Saytga o'tish
+    </a>
+</div>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="project-card fade-in">
+                <div class="project-image">
+                    <div style="background: linear-gradient(135deg,#4facfe,#00f2fe); height:100%; display:flex; align-items:center; justify-content:center; font-size:40px;">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Loyha 3</h3>
+                    <p class="project-desc">Maktab bolalar bohalash reytingi.</p>
+                    <div class="project-links">
+    <a href="https://wonderful-clafoutis-0787e4.netlify.app/" 
+       target="_blank" 
+       class="project-link">
+        <i class="fas fa-external-link-alt"></i>Saytga o'tish
+    </a>
+</div>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="project-card fade-in">
+                <div class="project-image">
+                    <div style="background: linear-gradient(135deg,#43e97b,#38f9d7); height:100%; display:flex; align-items:center; justify-content:center; font-size:40px;">
+                        <i class="fas fa-database"></i>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Loyha 4</h3>
+                    <p class="project-desc">Maktab bolalar dars jadvali.</p>
+                    <div class="project-links">
+    <a href="https://dynamic-speculoos-375492.netlify.app/" 
+       target="_blank" 
+       class="project-link">
+        <i class="fas fa-external-link-alt"></i> saytga o'tish
+    </a>
+</div>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="project-card fade-in">
+                <div class="project-image">
+                    <div style="background: linear-gradient(135deg,#fa709a,#fee140); height:100%; display:flex; align-items:center; justify-content:center; font-size:40px;">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Loyha 5</h3>
+                    <p class="project-desc">Online viktorina.</p>
+                    <div class="project-links">
+    <a href="https://verdant-platypus-eb8601.netlify.app/" 
+       target="_blank" 
+       class="project-link">
+        <i class="fas fa-external-link-alt"></i> Saytga o'tish
+    </a>
+</div>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="project-card fade-in">
+                <div class="project-image">
+                    <div style="background: linear-gradient(135deg,#30cfd0,#330867); height:100%; display:flex; align-items:center; justify-content:center; font-size:40px;">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Loyha 6</h3>
+                    <p class="project-desc">Maktab tadbirlari.</p>
+                    <div class="project-links">
+    <a href="https://stellular-cranachan-e3a29d.netlify.app/" 
+       target="_blank" 
+       class="project-link">
+        <i class="fas fa-external-link-alt"></i> Saytga o'tish
+    </a>
+</div>
+                </div>
+            </div>
+
+            <!-- 7 -->
+            <div class="project-card fade-in">
+                <div class="project-image">
+                    <div style="background: linear-gradient(135deg,#ff9a9e,#fecfef); height:100%; display:flex; align-items:center; justify-content:center; font-size:40px;">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Loyha 7</h3>
+                    <p class="project-desc">Maktab yangiliklar.</p>
+                    <div class="project-links">
+    <a href="https://frabjous-zabaione-6c09f7.netlify.app/" 
+       target="_blank" 
+       class="project-link">
+        <i class="fas fa-external-link-alt"></i> Saytga o'tish
+    </a>
+</div>
+                </div>
+            </div>
+
+            <!-- 8 -->
+            <div class="project-card fade-in">
+                <div class="project-image">
+                    <div style="background: linear-gradient(135deg,#a18cd1,#fbc2eb); height:100%; display:flex; align-items:center; justify-content:center; font-size:40px;">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Loyha 8</h3>
+                    <p class="project-desc">Mine test va Sinf albomi .</p>
+                    <div class="project-links">
+    <a href="https://resilient-starburst-0ac943.netlify.app/" 
+       target="_blank" 
+       class="project-link">
+        <i class="fas fa-external-link-alt"></i> Saytga o'tish
+    </a>
+</div>
+                </div>
+            </div>
+
+            <!-- 9 -->
+            <div class="project-card fade-in">
+                <div class="project-image">
+                    <div style="background: linear-gradient(135deg,#667db6,#0082c8); height:100%; display:flex; align-items:center; justify-content:center; font-size:40px;">
+                        <i class="fas fa-school"></i>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Loyha 9</h3>
+                    <p class="project-desc">Mobile web-sayt.</p>
+                    <div class="project-links">
+    <a href="https://snazzy-elf-07551f.netlify.app/" 
+       target="_blank" 
+       class="project-link">
+        <i class="fas fa-external-link-alt"></i> Saytga o'tish
+    </a>
+</div>
+
+                </div>
+            </div>
+<!-- 10 -->
+<div class="project-card fade-in">
+    <div class="project-image">
+        <div style="background: linear-gradient(135deg,#ff7e5f,#feb47b); height:100%; display:flex; align-items:center; justify-content:center; font-size:40px;">
+            <i class="fas fa-book"></i>
+        </div>
+    </div>
+    <div class="project-content">
+        <h3 class="project-title">Loyha 10</h3>
+        <p class="project-desc">Jamoa chat web-sayt.</p>
+        <div class="project-links">
+            <a href="https://endearing-babka-0d9e33.netlify.app/" class="project-link"     target="_blank" ><i class="fas fa-external-link-alt"></i> Saytga o'tish</a>
+        </div>
+    </div>
+</div>
+
+<!-- 11 -->
+<div class="project-card fade-in">
+    <div class="project-image">
+        <div style="background: linear-gradient(135deg,#43cea2,#185a9d); height:100%; display:flex; align-items:center; justify-content:center; font-size:40px;">
+            <i class="fas fa-user"></i>
+        </div>
+    </div>
+    <div class="project-content">
+        <h3 class="project-title">Loyha 11</h3>
+        <p class="project-desc">Bolalar maktab kundaliki.</p>
+        <div class="project-links">
+            <a href="https://sensational-nasturtium-f8b788.netlify.app/" class="project-link"     target="_blank" ><i class="fas fa-external-link-alt"></i> Saytga o'tish</a>
+        </div>
+    </div>
+</div>
+
+<!-- 12 -->
+<div class="project-card fade-in">
+    <div class="project-image">
+        <div style="background: linear-gradient(135deg,#30cfd0,#330867); height:100%; display:flex; align-items:center; justify-content:center; font-size:40px;">
+            <i class="fas fa-chart-bar"></i>
+        </div>
+    </div>
+    <div class="project-content">
+        <h3 class="project-title">Loyha 12</h3>
+        <p class="project-desc">Maktab elektron kutbxonasi.</p>
+        <div class="project-links">
+            <a href="https://gorgeous-biscotti-23ee2b.netlify.app/" class="project-link"    target="_blank" ><i class="fas fa-external-link-alt"></i> Saytga o'tish</a>
+        </div>
+    </div>
+</div>
+
+<!-- 13 -->
+<div class="project-card fade-in">
+    <div class="project-image">
+        <div style="background: linear-gradient(135deg,#ff9a9e,#fad0c4); height:100%; display:flex; align-items:center; justify-content:center; font-size:40px;">
+            <i class="fas fa-music"></i>
+        </div>
+    </div>
+    <div class="project-content">
+        <h3 class="project-title">Loyha 13</h3>
+        <p class="project-desc">Maktab sport jamoasi.</p>
+        <div class="project-links">
+            <a href="https://comforting-pudding-642c98.netlify.app/" class="project-link"    target="_blank" ><i class="fas fa-external-link-alt"></i> Saytga o'tish</a>
+        </div>
+    </div>
+</div>
+
+<!-- 14 -->
+<div class="project-card fade-in">
+    <div class="project-image">
+        <div style="background: linear-gradient(135deg,#667eea,#764ba2); height:100%; display:flex; align-items:center; justify-content:center; font-size:40px;">
+            <i class="fas fa-gamepad"></i>
+        </div>
+    </div>
+    <div class="project-content">
+        <h3 class="project-title">Loyha 14</h3>
+        <p class="project-desc">Maktab geografiya xaritasi.</p>
+        <div class="project-links">
+            <a href="https://scintillating-zabaione-06a973.netlify.app/" class="project-link"    target="_blank" ><i class="fas fa-external-link-alt"></i> Saytga o'tish</a>
+        </div>
+    </div>
+</div>
+
+<!-- 15 -->
+<div class="project-card fade-in">
+    <div class="project-image">
+        <div style="background: linear-gradient(135deg,#11998e,#38ef7d); height:100%; display:flex; align-items:center; justify-content:center; font-size:40px;">
+            <i class="fas fa-shopping-bag"></i>
+        </div>
+    </div>
+    <div class="project-content">
+        <h3 class="project-title">Loyha 15</h3>
+        <p class="project-desc">Start up.</p>
+        <div class="project-links">
+            <a href="https://nimble-dieffenbachia-cc3b88.netlify.app/" class="project-link"    target="_blank" ><i class="fas fa-external-link-alt"></i> Saytga o'tish</a>
+        </div>
+    </div>
+</div>
+        </div>
+    </div>
+</section>
+
+            <!-- ============================== -->
+            
+        </div> <!-- projects-grid yopilishi -->
+    </div>
+</section>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Contact Me</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info fade-in">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Location</h4>
+                            <p>Xorazm, Uzbekistan</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>xayitboyevjavlon@example.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Phone</h4>
+                            <p>+998 90 123 45 67</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-form fade-in">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                    <span>xayitboyevjavlon</span>
+                </div>
+                <div class="copyright">
+                    © 2024bJavlon Xayitboyev. All rights reserved.
+                </div>
+            </div>
+        </div>s
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="index.js">
+       
     </script>
-    <script src="app.js"></script>
+    <script>
+        
+        particlesJS("particles-js", {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#6C63FF" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#6C63FF",
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" }
+                }
+            }
+        });
+
+    
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.mobile-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+    
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', fadeInOnScroll);
+        fadeInOnScroll(); 
+
+  
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+       
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+         
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+            
+          
+            alert('Thank you for your message, ' + formData.name + '! I will get back to you soon.');
+            contactForm.reset();
+        });
+
+       
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(26, 26, 46, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(26, 26, 46, 0.95)';
+            }
+        });
+
+      
+        const typewriterText = "Frontend Developer";
+        const typewriterElement = document.querySelector('.hero-text h2');
+        let charIndex = 0;
+
+        function typeWriter() {
+            if (charIndex < typewriterText.length) {
+                typewriterElement.textContent = typewriterText.substring(0, charIndex + 1);
+                charIndex++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+
+       
+        window.addEventListener('load', () => {
+            typewriterElement.textContent = "";
+            setTimeout(typeWriter, 1000);
+        });
+
+        const skillBars = document.querySelectorAll('.skill-progress');
+        skillBars.forEach(bar => {
+            const progress = bar.style.getPropertyValue('--progress');
+            bar.style.width = progress;
+        });
+        // Maktab loyihasi modal funksiyalari
+const viewDetailsBtn = document.querySelector('.view-details-btn');
+const projectModal = document.getElementById('maktabProjectModal');
+const closeModalBtn = document.getElementById('closeModal');
+
+if (viewDetailsBtn) {
+    viewDetailsBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        projectModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    });
+}
+
+if (closeModalBtn) {
+    closeModalBtn.addEventListener('click', function() {
+        projectModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    });
+}
+
+// Modalni tashqariga bosganda yopish
+projectModal.addEventListener('click', function(e) {
+    if (e.target === projectModal) {
+        projectModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+});
+
+// ESC tugmasi bosilganda modalni yopish
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && projectModal.classList.contains('active')) {
+        projectModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+});
+    </script>
 </body>
 </html>
